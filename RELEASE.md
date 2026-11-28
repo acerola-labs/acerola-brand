@@ -1,5 +1,11 @@
 # Versões
 
+## 0.7.0 · 28 nov 2026
+
+- **Abertura:** ao abrir o brand book, a acerola se desenha no centro, as cores entram juntas e o
+  conteúdo aparece. Uma vez por carregamento; com movimento reduzido, a página abre direto.
+- **Padrão:** a `acerola-design` (seção 5) traz a abertura (`AcerolaSplash`) para todo site web.
+
 ## 0.6.0 · 28 nov 2026
 
 - **Tema em tempo real:** trocou para claro ou escuro em outra aba ou em outro site Acerola, o
