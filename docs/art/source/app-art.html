@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  Banners and share image of each app, in the look of the brand banners: lettering in Titan One,
+  stickers and tapes, with the app's own prints on the starburst instead of the mascot.
+
+  app-art.html?app=reader&format=github   (render-art.mjs renders every app × format)
+-->
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="https://cdn.acerola.app/brand/css/fonts.css" />
+		<link rel="stylesheet" href="https://cdn.acerola.app/brand/css/tokens.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			html,
+			body {
+				background: var(--background);
+				overflow: hidden;
+			}
+			.stage {
+				position: relative;
+				overflow: hidden;
+				background:
+					radial-gradient(60% 80% at 78% 40%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
+					var(--background);
+				font-family: 'DM Sans Variable', sans-serif;
+				color: var(--foreground);
+			}
+			.safe {
+				position: absolute;
+				display: flex;
+				align-items: center;
+				gap: calc(var(--u) * 6);
+			}
+			.stacked .safe {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			/* Text */
+			.text {
+				flex: 0 0 auto;
+				display: grid;
+				gap: calc(var(--u) * 3);
+				max-width: calc(var(--u) * 135);
+			}
+			.wordmark {
+				display: flex;
+				align-items: center;
+				gap: calc(var(--u) * 3);
+			}
+			.wordmark img {
+				height: calc(var(--u) * 24);
+			}
+			.wordmark span {
+				font-family: 'Titan One', sans-serif;
+				font-size: calc(var(--u) * 24);
+				line-height: 1;
+				letter-spacing: -0.01em;
+				color: var(--accent-hero);
+				text-shadow: calc(var(--u) * 0.6) calc(var(--u) * 0.8) 0 var(--primary);
+			}
+			.wordmark span b {
+				font-weight: inherit;
+				color: var(--foreground);
+			}
+			.app {
+				font-family: 'Titan One', sans-serif;
+				font-size: calc(var(--u) * 11);
+				line-height: 1;
+				color: var(--primary);
+				margin-top: calc(var(--u) * -1);
+			}
+			.tagline {
+				font-size: calc(var(--u) * 6.4);
+				font-weight: 900;
+				letter-spacing: -0.02em;
+				line-height: 1.1;
+			}
+			.lead {
+				font-size: calc(var(--u) * 3.9);
+				line-height: 1.4;
+				color: var(--muted-foreground);
+			}
+			.stickers {
+				display: flex;
+				flex-wrap: wrap;
+				gap: calc(var(--u) * 2.4);
+				margin-top: calc(var(--u) * 1.5);
+			}
+			.sticker {
+				font-family: 'Titan One', sans-serif;
+				font-size: calc(var(--u) * 4.2);
+				padding: calc(var(--u) * 1.3) calc(var(--u) * 3);
+				border-radius: 999px;
+				color: var(--background);
+				box-shadow: calc(var(--u) * 0.4) calc(var(--u) * 0.6) 0 color-mix(in oklab, black 45%, transparent);
+			}
+			.sticker:nth-child(1) {
+				background: var(--warning);
+				rotate: -4deg;
+			}
+			.sticker:nth-child(2) {
+				background: var(--info);
+				rotate: 3deg;
+			}
+			.sticker:nth-child(3) {
+				background: var(--success);
+				rotate: -2deg;
+			}
+
+			/* Prints */
+			.shots {
+				position: relative;
+				flex: 1 1 auto;
+				align-self: stretch;
+			}
+			.burst {
+				position: absolute;
+				background: var(--primary);
+				opacity: 0.9;
+			}
+			.shot {
+				position: absolute;
+				display: block;
+				box-shadow:
+					0 calc(var(--d) * 2) calc(var(--d) * 6) color-mix(in oklab, black 55%, transparent),
+					0 0 0 calc(var(--d) * 0.25) var(--border);
+			}
+			.phone {
+				position: absolute;
+				padding: calc(var(--d) * 1.2);
+				border-radius: calc(var(--d) * 7);
+				background: var(--crust);
+				box-shadow:
+					0 calc(var(--d) * 2) calc(var(--d) * 6) color-mix(in oklab, black 60%, transparent),
+					0 0 0 calc(var(--d) * 0.5) var(--border);
+			}
+			.phone img {
+				display: block;
+				height: 100%;
+				border-radius: calc(var(--d) * 5.8);
+			}
+
+			/* Tapes */
+			.tape {
+				position: absolute;
+				left: -10%;
+				width: 120%;
+				white-space: nowrap;
+				overflow: hidden;
+				font-family: 'Titan One', sans-serif;
+				color: var(--background);
+				display: flex;
+				align-items: center;
+				gap: 1.4em;
+				padding-left: 0.6em;
+			}
+			.tape.pink {
+				background: var(--accent-hero);
+				rotate: -2.2deg;
+			}
+			.tape.white {
+				background: var(--foreground);
+				rotate: 1.4deg;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="stage" id="stage">
+			<div class="tape pink" id="tape-a"></div>
+			<div class="tape white" id="tape-b"></div>
+			<div class="safe" id="safe">
+				<div class="text">
+					<div class="wordmark">
+						<img src="https://cdn.acerola.app/brand/logo/acerola-logo-foreground.svg" alt="" />
+						<span>A<b>c</b>e<b>r</b>o<b>l</b>a</span>
+					</div>
+					<p class="app" id="app"></p>
+					<p class="tagline" id="tagline"></p>
+					<p class="lead" id="lead"></p>
+					<div class="stickers" id="stickers"></div>
+				</div>
+				<div class="shots" id="shots"></div>
+			</div>
+		</div>
+
+		<script>
+			// Text from the hub messages (acerola/messages/pt-br.json → apps.<app>).
+			const APPS = {
+				reader: {
+					name: 'Reader',
+					tagline: 'Seus quadrinhos e mangás, do seu jeito',
+					lead: 'Sua biblioteca no desktop e no Android, sincronizada direto entre os seus dispositivos por P2P. Sem nuvem, sem conta.',
+					stickers: ['Desktop e Android', 'P2P', 'Open source'],
+					tapes: [
+						['Quadrinhos', 'Mangá', 'Mais um capítulo', 'CBZ e CBR', 'Continuar lendo', 'Biblioteca local'],
+						['Desktop e Android', 'Peer to peer', 'Sem nuvem', 'Sem conta', 'Seus dados', 'Código aberto']
+					]
+				},
+				sync: {
+					name: 'Sync',
+					tagline: 'Sua lista do AniList, marcada sozinha',
+					lead: 'Uma extensão reconhece o episódio ou capítulo aberto e um server seu, em Rust, mantém o AniList em dia. Anime e mangá.',
+					stickers: ['Self-host', 'AniList', 'Open source'],
+					tapes: [
+						['Anime', 'Mangá', 'Mais um episódio', 'Lista em dia', '+1 sozinho', 'Mais um capítulo'],
+						['Extensão', 'Server em Rust', 'Self-host', 'Seus dados', 'AniList', 'Código aberto']
+					]
+				}
+			};
+
+			// Size and safe area (fractions of width/height) of each format; the rest is decoration.
+			// X and LinkedIn: the profile photo covers the bottom left. YouTube: the safe area for all
+			// devices is the middle 1546×423 of 2560×1440. Facebook: phones crop the sides.
+			const FORMATS = {
+				github: { w: 2560, h: 1280, safe: [0.06, 0.07, 0.95, 0.74] },
+				x: { w: 3000, h: 1000, safe: [0.23, 0.07, 0.96, 0.72] },
+				linkedin: { w: 3168, h: 792, safe: [0.25, 0.08, 0.96, 0.72] },
+				facebook: { w: 1702, h: 630, safe: [0.1, 0.08, 0.9, 0.72] },
+				youtube: { w: 5120, h: 2880, safe: [0.205, 0.36, 0.795, 0.64] },
+				instagram: { w: 2160, h: 2160, safe: [0.08, 0.06, 0.92, 0.8], stacked: true },
+				share: { w: 1200, h: 630, safe: [0.06, 0.07, 0.95, 0.75] }
+			};
+
+			// The prints and where they sit, in units of the prints area's height (d).
+			const SHOTS = {
+				reader: [
+					{ src: 'prints/reader/desktop-library.png', ratio: 1000 / 720, h: 78, right: 24, top: 4, radius: 2.2 },
+					{ src: 'prints/reader/android-library.jpg', ratio: 634 / 1378, h: 96, right: 0, top: 2, phone: true }
+				],
+				sync: [
+					{ src: 'prints/sync/page-list.png', ratio: 1868 / 968, h: 74, right: 16, top: 4, radius: 2 },
+					{ src: 'prints/sync/popup-list.png', ratio: 439 / 604, h: 70, right: 0, top: 28, radius: 3 }
+				]
+			};
+
+			const params = new URLSearchParams(location.search);
+			const app = APPS[params.get('app') ?? 'reader'];
+			const format = FORMATS[params.get('format') ?? 'github'];
+			const shots = SHOTS[params.get('app') ?? 'reader'];
+
+			const stage = document.getElementById('stage');
+			stage.style.width = `${format.w}px`;
+			stage.style.height = `${format.h}px`;
+			if (format.stacked) stage.classList.add('stacked');
+
+			const [x0, y0, x1, y1] = format.safe;
+			const safe = document.getElementById('safe');
+			const sw = (x1 - x0) * format.w;
+			const sh = (y1 - y0) * format.h;
+			Object.assign(safe.style, {
+				left: `${x0 * format.w}px`,
+				top: `${y0 * format.h}px`,
+				width: `${sw}px`,
+				height: `${sh}px`
+			});
+
+			// u: 1% of the reference height for the text. Stacked, the text takes the top ~40%.
+			const textHeight = format.stacked ? sh * 0.42 : sh;
+			const u = Math.min(textHeight / 100, sw / (format.stacked ? 140 : 300));
+			stage.style.setProperty('--u', `${u}px`);
+
+			document.getElementById('app').textContent = app.name;
+			document.getElementById('tagline').textContent = app.tagline;
+			document.getElementById('lead').textContent = app.lead;
+			document.getElementById('stickers').innerHTML = app.stickers
+				.map((s) => `<span class="sticker">${s.toUpperCase()}</span>`)
+				.join('');
+
+			// Tapes along the bottom, under the safe area.
+			const tapeSize = Math.min(
+				Math.max(format.h * (1 - y1) * 0.34, format.h * 0.07),
+				Math.max(format.h * 0.06, sh * 0.13)
+			);
+			['tape-a', 'tape-b'].forEach((id, i) => {
+				const tape = document.getElementById(id);
+				// The second tape starts a few words in, so the two never line up.
+				const words = Array(6).fill(app.tapes[i]).flat().slice(i * 2);
+				tape.innerHTML = words.map((w) => `<span>${w.toUpperCase()}</span>`).join('');
+				tape.style.height = `${tapeSize}px`;
+				tape.style.fontSize = `${tapeSize * 0.56}px`;
+				tape.style.top = `${format.h - tapeSize * (i === 0 ? 2.05 : 1.0)}px`;			});
+
+			// Prints: sized after layout, from the area they got.
+			requestAnimationFrame(() => {
+				const area = document.getElementById('shots');
+				const box = area.getBoundingClientRect();
+				// The group is about (widest right edge) wide; fit it to the area.
+				const span = Math.max(...shots.map((s) => s.right + s.h * s.ratio)) + 2;
+				const d = Math.min(box.height / 100, box.width / span);
+				stage.style.setProperty('--d', `${d}px`);
+				const groupWidth = span * d;
+				const groupHeight = 100 * d;
+				const offsetX = (box.width - groupWidth) / 2;
+				const offsetY = (box.height - groupHeight) / 2;
+
+				// Starburst behind the prints, as in the brand banners.
+				const burst = document.createElement('div');
+				burst.className = 'burst';
+				const size = groupHeight * 1.02;
+				const points = Array.from({ length: 48 }, (_, k) => {
+					const angle = (k / 48) * Math.PI * 2;
+					const r = k % 2 ? 38 : 50;
+					return `${50 + r * Math.cos(angle)}% ${50 + r * Math.sin(angle)}%`;
+				});
+				Object.assign(burst.style, {
+					width: `${size}px`,
+					height: `${size}px`,
+					left: `${offsetX + groupWidth * 0.55 - size / 2}px`,
+					top: `${offsetY + groupHeight / 2 - size / 2}px`,
+					clipPath: `polygon(${points.join(',')})`
+				});
+				area.appendChild(burst);
+
+				for (const s of shots) {
+					const height = s.h * d;
+					const width = height * s.ratio;
+					const left = offsetX + groupWidth - (s.right + 1) * d - width;
+					const top = offsetY + s.top * d;
+					const img = document.createElement('img');
+					img.src = s.src;
+					img.alt = '';
+					if (s.phone) {
+						const phone = document.createElement('div');
+						phone.className = 'phone';
+						Object.assign(phone.style, { left: `${left}px`, top: `${top}px`, height: `${height}px` });
+						phone.appendChild(img);
+						area.appendChild(phone);
+					} else {
+						img.className = 'shot';
+						Object.assign(img.style, {
+							left: `${left}px`,
+							top: `${top}px`,
+							height: `${height}px`,
+							width: `${width}px`,
+							borderRadius: `${s.radius * d}px`
+						});
+						area.appendChild(img);
+					}
+				}
+				document.body.dataset.ready = 'true';
+			});
+		</script>
+	</body>
+</html>

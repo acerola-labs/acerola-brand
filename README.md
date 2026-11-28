@@ -109,7 +109,8 @@ npm run dev                        # http://localhost:5173
 | `npm run check` / `npm run lint` | tipos, Prettier e ESLint |
 
 Cada idioma fica no seu prefixo (`/pt-br/…`, `/en/…`), com o seu `sitemap.xml` e o seu `llms.txt`; na
-raiz ficam o `robots.txt` e os índices `/sitemap.xml` e `/llms.txt`. Endereço sem prefixo vai para o
+raiz ficam o `robots.txt`, o `/sitemap.xml` com todas as páginas dos dois idiomas (`urlset` simples,
+com `hreflang`, `x-default` e `lastmod`) e o índice `/llms.txt`. Endereço sem prefixo vai para o
 idioma do cookie `acerola-locale`, que vale para todo site em `acerola.app` (o tema também:
 `acerola-theme`). Por causa do prefixo, o build usa caminhos absolutos e é servido na raiz.
 
@@ -156,6 +157,8 @@ copiam o arquivo para dentro do projeto (ícone de app vai no pacote, não na re
 | Mascote | `brand/mascot/acerola-mascot.svg` |
 | Ícones de app | `brand/icons/{logo,mascot}/<plataforma>/…` (android, androidtv, ios, macos, tvos, watchos, web, play-store) |
 | Arte da Play Store de cada app | `brand/apps/{sync,reader}/feature-graphic-{logo,mascot}.png` |
+| Imagem de compartilhamento de cada app | `brand/apps/{sync,reader}/share-1200x630.png` (`og:image`) |
+| Banners de cada app, com os prints | `brand/apps/{sync,reader}/banners/<rede>-<largura>x<altura>.png` |
 | Banners das redes | `brand/banners/{github-2560x1280,x-3000x1000,linkedin-3168x792,facebook-1702x630,youtube-5120x2880,instagram-2160x2160}.png` |
 | Zips | `downloads/acerola-{brand,template,skills,logos,icons,banners,css,fonts}.zip` |
 
