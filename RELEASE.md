@@ -1,5 +1,15 @@
 # Versões
 
+## 0.9.0 · 28 nov 2026
+
+- **Banners de cada app com os prints:** o Acerola Reader e o Acerola Sync ganham os seus banners
+  para GitHub, X, LinkedIn, Facebook, YouTube e Instagram, com os prints reais do app no lugar da
+  mascote, e a imagem de compartilhamento de links (`share-1200x630.png`), em `brand/apps/<app>/`.
+- **Sitemap que todo robô lê:** `/sitemap.xml` passa a listar todas as páginas nos dois idiomas,
+  com data de atualização e os links entre os idiomas, no formato simples que qualquer buscador
+  aceita.
+- **Padrão:** a `acerola-project` (2.1) pede esse sitemap em todo site.
+
 ## 0.8.0 · 28 nov 2026
 
 - **Ícones de app novos:** o ícone e a mascote passam a ter cantos arredondados em todas as
