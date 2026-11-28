@@ -113,7 +113,14 @@
 			"eyebrow": "App icons",
 			"title": "Android, iOS, macOS, web and TV",
 			"lead": "Generated for every platform: mipmaps and adaptive icon (with a monochrome layer) on Android, the Android TV banner, AppIcon on iOS, macOS, tvOS and watchOS, favicon, PWA and maskable on the web, and the Play Store artwork.",
-			"note": "The app icon is the acerola. The mascot pack exists for avatars and social media, not for the home screen."
+			"note": "The app icon is the acerola. The mascot pack exists for avatars and social media, not for the home screen.",
+			"art": "{app} Play Store artwork"
+		},
+		"banners": {
+			"eyebrow": "Banners",
+			"title": "A cover for every network",
+			"lead": "GitHub, X, LinkedIn, Facebook, YouTube and Instagram, at the size each network asks for. Click the size to download.",
+			"alt": "Acerola banner for {network}"
 		},
 		"usage": {
 			"eyebrow": "Use",
@@ -283,6 +290,10 @@
 		"fonts": {
 			"title": "Fonts",
 			"text": "DM Sans, Noto Serif and Titan One as woff2, with their licenses (OFL)."
+		},
+		"banners": {
+			"title": "Banners",
+			"text": "Covers for GitHub, X, LinkedIn, Facebook, YouTube and Instagram."
 		}
 	},
 	"examples": {
@@ -581,7 +592,8 @@
 	},
 	"llms": {
 		"pages": "Pages",
-		"locales": "Languages"
+		"locales": "Languages",
+		"files": "Files"
 	},
 	"error": {
 		"eyebrow": "Error {status}",

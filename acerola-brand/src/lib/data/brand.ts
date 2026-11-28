@@ -174,6 +174,22 @@ export const ICON_PACKS = [
 	}
 ] as const;
 
+/** Cover for each social network, in /brand/banners/<network>-<width>x<height>.png. */
+export const BANNERS = [
+	{ network: 'GitHub', file: '/brand/banners/github-2560x1280.png', size: '2560×1280' },
+	{ network: 'X', file: '/brand/banners/x-3000x1000.png', size: '3000×1000' },
+	{ network: 'LinkedIn', file: '/brand/banners/linkedin-3168x792.png', size: '3168×792' },
+	{ network: 'Facebook', file: '/brand/banners/facebook-1702x630.png', size: '1702×630' },
+	{ network: 'YouTube', file: '/brand/banners/youtube-5120x2880.png', size: '5120×2880' },
+	{ network: 'Instagram', file: '/brand/banners/instagram-2160x2160.png', size: '2160×2160' }
+] as const;
+
+/** Each app's own Play Store art (the icons are the brand's), in /brand/apps/<app>/. */
+export const APP_ART = [
+	{ app: 'Acerola Sync', base: '/brand/apps/sync' },
+	{ app: 'Acerola Reader', base: '/brand/apps/reader' }
+] as const;
+
 export type Download = { file: string; title: Message; text: Message };
 
 export const DOWNLOADS: Download[] = [
@@ -201,6 +217,11 @@ export const DOWNLOADS: Download[] = [
 		file: 'acerola-icons.zip',
 		title: m['downloads.icons.title'],
 		text: m['downloads.icons.text']
+	},
+	{
+		file: 'acerola-banners.zip',
+		title: m['downloads.banners.title'],
+		text: m['downloads.banners.text']
 	},
 	{
 		file: 'acerola-css.zip',

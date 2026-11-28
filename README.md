@@ -146,6 +146,23 @@ No GitHub, dois webhooks para o Komodo (JSON, `push`, segredo de webhook do Komo
 @import 'https://cdn.acerola.app/brand/css/components.css';
 ```
 
+Ícones, mascote e banners também saem da CDN. App web aponta para cá; app desktop e Android
+copiam o arquivo para dentro do projeto (ícone de app vai no pacote, não na rede).
+
+| Arquivo | Endereço (`https://cdn.acerola.app/…`) |
+| --- | --- |
+| Favicon e PWA | `brand/icons/logo/web/{favicon.ico,apple-touch-icon.png,icon-192.png,icon-512.png,icon-*-maskable.png}` |
+| Ícone em SVG | `brand/logo/acerola-logo-foreground.svg` (com fundo: `acerola-logo.svg`) |
+| Mascote | `brand/mascot/acerola-mascot.svg` |
+| Ícones de app | `brand/icons/{logo,mascot}/<plataforma>/…` (android, androidtv, ios, macos, tvos, watchos, web, play-store) |
+| Arte da Play Store de cada app | `brand/apps/{sync,reader}/feature-graphic-{logo,mascot}.png` |
+| Banners das redes | `brand/banners/{github-2560x1280,x-3000x1000,linkedin-3168x792,facebook-1702x630,youtube-5120x2880,instagram-2160x2160}.png` |
+| Zips | `downloads/acerola-{brand,template,skills,logos,icons,banners,css,fonts}.zip` |
+
+<p align="center">
+  <img src="https://cdn.acerola.app/brand/banners/github-2560x1280.png" alt="Banner da Acerola" width="85%">
+</p>
+
 Projeto novo: baixe `acerola-template.zip`, descompacte na raiz e siga a página **Padrão** do site.
 
 ## Licença

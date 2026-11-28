@@ -1,5 +1,17 @@
 # Versões
 
+## 0.8.0 · 28 nov 2026
+
+- **Ícones de app novos:** o ícone e a mascote passam a ter cantos arredondados em todas as
+  plataformas (Android, iOS, macOS, tvOS, watchOS, Android TV e web), e a arte da Play Store diz
+  "Acerola" no lugar do texto de exemplo.
+- **Mascote v1.1.0:** o brinco agora é uma acerola.
+- **Arte de cada app:** `brand/apps/sync/` e `brand/apps/reader/` trazem a arte da Play Store do
+  Acerola Sync e do Acerola Reader, com a acerola e com a mascote.
+- **Banners das redes:** GitHub, X, LinkedIn, Facebook, YouTube e Instagram em `brand/banners/`, numa
+  seção nova do brand book e no `acerola-banners.zip`.
+- **`llms.txt`:** cada idioma lista também os arquivos da marca, com o endereço da CDN.
+
 ## 0.7.0 · 28 nov 2026
 
 - **Abertura:** ao abrir o brand book, a acerola se desenha no centro, as cores entram juntas e o

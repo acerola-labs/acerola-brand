@@ -59,11 +59,22 @@ Raios `sheet` (32px), `card` (28px), `tile` (24px), `inner` (16px) e `full`. Dua
 ## Ícones de app
 
 Os ícones para Android e Android TV, iOS, macOS, tvOS, watchOS, web e Play Store, gerados do
-ícone foreground.
+ícone foreground, com cantos arredondados. O Acerola Sync e o Acerola Reader usam os mesmos ícones;
+só a arte da Play Store muda, em `brand/apps/<app>/feature-graphic-{logo,mascot}.png`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="github/ptbr/prints/dark/home-icons.webp">
   <img alt="Ícones de app para Android, iOS e web" src="github/ptbr/prints/light/home-icons.webp">
+</picture>
+
+## Banners
+
+A capa de cada rede (GitHub, X, LinkedIn, Facebook, YouTube e Instagram) no tamanho que ela pede,
+em `brand/banners/<rede>-<largura>x<altura>.png` e no `acerola-banners.zip`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="github/ptbr/prints/dark/home-banners.webp">
+  <img alt="Banners da Acerola para as redes" src="github/ptbr/prints/light/home-banners.webp">
 </picture>
 
 ## Downloads
