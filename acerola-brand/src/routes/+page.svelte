@@ -6,7 +6,16 @@
 	import AcerolaHero from '#lib/components/acerola-hero/acerola-hero.svelte';
 	import AcerolaSection from '#lib/components/acerola-section/acerola-section.svelte';
 	import AcerolaSwatch from '#lib/components/acerola-swatch/acerola-swatch.svelte';
-	import { DOWNLOADS, FONTS, ICON_PACKS, PIECES, RADII, TOKEN_GROUPS } from '#lib/data/brand.ts';
+	import {
+		APP_ART,
+		BANNERS,
+		DOWNLOADS,
+		FONTS,
+		ICON_PACKS,
+		PIECES,
+		RADII,
+		TOKEN_GROUPS
+	} from '#lib/data/brand.ts';
 	import manifest from '#lib/generated/downloads.json';
 	import { useCopy } from '#lib/hooks/use-copy/use-copy.svelte.ts';
 	import { useTheme } from '#lib/hooks/use-theme/use-theme.svelte.ts';
@@ -344,6 +353,55 @@
 		{/each}
 	</div>
 	<p class="mt-4 text-sm text-muted-foreground">{m['home.icons.note']()}</p>
+	<div class="mt-8 grid gap-4 md:grid-cols-2">
+		{#each APP_ART as art (art.base)}
+			<article class="ac-card grid gap-3">
+				<h3 class="ac-section-title m-0">{art.app}</h3>
+				<div class="grid grid-cols-2 gap-3">
+					{#each ['logo', 'mascot'] as variant (variant)}
+						<a href={fileUrl(`${art.base}/feature-graphic-${variant}.png`)} download>
+							<img
+								src={fileUrl(`${art.base}/feature-graphic-${variant}.png`)}
+								alt={m['home.icons.art']({ app: art.app })}
+								class="aspect-[1024/500] w-full rounded-inner object-cover"
+								loading="lazy"
+							/>
+						</a>
+					{/each}
+				</div>
+				<code class="text-xs text-muted-foreground">{art.base.slice(1)}/</code>
+			</article>
+		{/each}
+	</div>
+</AcerolaSection>
+
+<!-- Social banners -->
+<AcerolaSection
+	data={{
+		id: 'banners',
+		eyebrow: m['home.banners.eyebrow'](),
+		title: m['home.banners.title'](),
+		lead: m['home.banners.lead']()
+	}}
+>
+	<div class="grid gap-4 md:grid-cols-2">
+		{#each BANNERS as banner (banner.file)}
+			<figure class="m-0 overflow-hidden rounded-card bg-card shadow-lift">
+				<img
+					src={fileUrl(banner.file)}
+					alt={m['home.banners.alt']({ network: banner.network })}
+					class="aspect-[2/1] w-full bg-mantle object-contain"
+					loading="lazy"
+				/>
+				<figcaption class="flex items-center justify-between gap-3 p-4">
+					<span class="font-black tracking-tight">{banner.network}</span>
+					<a class="ac-link text-xs tabular-nums" href={fileUrl(banner.file)} download
+						>{banner.size}</a
+					>
+				</figcaption>
+			</figure>
+		{/each}
+	</div>
 </AcerolaSection>
 
 <!-- Use -->
