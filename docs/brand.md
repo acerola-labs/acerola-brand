@@ -72,6 +72,18 @@ só a arte da Play Store muda, em `brand/apps/<app>/feature-graphic-{logo,mascot
 A capa de cada rede (GitHub, X, LinkedIn, Facebook, YouTube e Instagram) no tamanho que ela pede,
 em `brand/banners/<rede>-<largura>x<altura>.png` e no `acerola-banners.zip`.
 
+Cada app tem também os seus, com os prints do app no lugar da mascote, em
+`brand/apps/<app>/banners/`, e a imagem de compartilhamento (`og:image`) em
+`brand/apps/<app>/share-1200x630.png`. Saem do [`docs/art/source/app-art.html`](art/source/app-art.html)
+com os prints de `docs/art/source/prints/<app>/`: trocou um print, rode
+`node docs/art/source/render-art.mjs` e confira as imagens. A área segura de cada rede (foto de
+perfil do X e do LinkedIn, o miolo do YouTube) está no próprio HTML.
+
+<p align="center">
+  <img src="https://cdn.acerola.app/brand/apps/reader/banners/github-2560x1280.png" alt="Banner do Acerola Reader" width="49%">
+  <img src="https://cdn.acerola.app/brand/apps/sync/banners/github-2560x1280.png" alt="Banner do Acerola Sync" width="49%">
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="github/ptbr/prints/dark/home-banners.webp">
   <img alt="Banners da Acerola para as redes" src="github/ptbr/prints/light/home-banners.webp">
