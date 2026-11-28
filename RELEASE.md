@@ -1,5 +1,12 @@
 # Versões
 
+## 0.6.0 · 28 nov 2026
+
+- **Tema em tempo real:** trocou para claro ou escuro em outra aba ou em outro site Acerola, o
+  brand book aberto troca na hora, sem recarregar.
+- **Padrão:** a `acerola-design` (11.1) pede o tema em tempo real em todo site web, com o
+  `watchCookie` no `preference.util.ts`.
+
 ## 0.5.1 · 28 nov 2026
 
 - **Deploy pelo webhook da Procedure:** o merge da release na `main` publica o site pelo Komodo; a
