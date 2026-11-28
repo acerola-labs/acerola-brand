@@ -1,4 +1,4 @@
-import { PAGES } from '#lib/data/pages.ts';
+import { FILES, PAGES } from '#lib/data/pages.ts';
 import { m } from '#lib/paraglide/messages.js';
 import {
 	baseLocale,
@@ -40,5 +40,12 @@ export const GET: RequestHandler = ({ url }) => {
 		(page) =>
 			`- [${page.title({}, { locale })}](${__SITE_URL__}${localizeHref(page.path, { locale })}): ${page.text({}, { locale })}`
 	).join('\n');
-	return text(`${head}\n## ${m['llms.pages']({}, { locale })}\n\n${pages}\n`);
+	// Brand files at their public address (the CDN when ASSETS_URL is set, the site otherwise).
+	const base = __ASSETS_URL__ || __SITE_URL__;
+	const files = FILES.map(
+		(file) => `- [${file.title({}, { locale })}](${base}${file.path})`
+	).join('\n');
+	return text(
+		`${head}\n## ${m['llms.pages']({}, { locale })}\n\n${pages}\n\n## ${m['llms.files']({}, { locale })}\n\n${files}\n`
+	);
 };

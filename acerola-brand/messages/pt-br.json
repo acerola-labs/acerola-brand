@@ -113,7 +113,14 @@
 			"eyebrow": "Ícones de app",
 			"title": "Android, iOS, macOS, web e TV",
 			"lead": "Gerados para cada plataforma: mipmaps e ícone adaptativo (com camada monocromática) no Android, banner do Android TV, AppIcon no iOS, macOS, tvOS e watchOS, favicon, PWA e maskable na web, e a arte da Play Store.",
-			"note": "O ícone do app é a acerola. O pacote da mascote existe para avatar e redes, não para a tela inicial."
+			"note": "O ícone do app é a acerola. O pacote da mascote existe para avatar e redes, não para a tela inicial.",
+			"art": "Arte da Play Store do {app}"
+		},
+		"banners": {
+			"eyebrow": "Banners",
+			"title": "Capa para cada rede",
+			"lead": "GitHub, X, LinkedIn, Facebook, YouTube e Instagram, no tamanho que cada rede pede. Clique no tamanho para baixar.",
+			"alt": "Banner da Acerola para o {network}"
 		},
 		"usage": {
 			"eyebrow": "Usar",
@@ -283,6 +290,10 @@
 		"fonts": {
 			"title": "Fontes",
 			"text": "DM Sans, Noto Serif e Titan One em woff2, com as licenças (OFL)."
+		},
+		"banners": {
+			"title": "Banners",
+			"text": "Capas para GitHub, X, LinkedIn, Facebook, YouTube e Instagram."
 		}
 	},
 	"examples": {
@@ -581,7 +592,8 @@
 	},
 	"llms": {
 		"pages": "Páginas",
-		"locales": "Idiomas"
+		"locales": "Idiomas",
+		"files": "Arquivos"
 	},
 	"error": {
 		"eyebrow": "Erro {status}",
