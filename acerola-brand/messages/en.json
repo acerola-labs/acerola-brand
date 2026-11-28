@@ -632,5 +632,8 @@
 			"title": "Something went wrong",
 			"text": "We're not sure what happened. Try again; if it keeps happening, go back to the start."
 		}
+	},
+	"splash": {
+		"label": "Loading"
 	}
 }
