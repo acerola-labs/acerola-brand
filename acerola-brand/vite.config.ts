@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import svg from '@poppanator/sveltekit-svg';
 import { paraglide } from './paraglide.config.ts';
 
 const LOCALES = paraglide.urlPatterns[0].localized.map(([locale]) => locale);
@@ -21,6 +22,10 @@ export default defineConfig({
 	define: { __ASSETS_URL__: JSON.stringify(assetsUrl), __SITE_URL__: JSON.stringify(siteUrl) },
 	plugins: [
 		tailwindcss(),
+		// The logo is drawn part by part (AcerolaSplash), so it is imported from its .svg file with
+		// ?component, never written in the code (acerola-design). No SVGO: the animation needs the
+		// file's groups and ids as they are.
+		svg({ includePaths: ['./static/brand/logo/'], svgoOptions: false }),
 		sveltekit({
 			compilerOptions: {
 				// Runes across the project, except in libraries. Can go away with Svelte 6.
