@@ -1,5 +1,14 @@
 # Versões
 
+## 0.12.0 · 29 nov 2026
+
+- **Prints só do app atual, com nome padrão:** `brand/apps/<app>/prints/<grupo>/<tela>.png`
+  (`reader/prints/android/library.png`, `sync/prints/extension/popup-list.png`…). Saem os prints
+  antigos e entram os novos do desktop (quadrinho, leitor, histórico e configurações).
+- **Links que abrem no WhatsApp:** as imagens de compartilhamento ficam em 1200×630 e abaixo de
+  300 KB, com uma própria para a página inicial do hub e outra para o brand book.
+- **Padrão:** a `acerola-project` (3.1) define o `docs/` e o nome dos prints de todo projeto.
+
 ## 0.11.0 · 29 nov 2026
 
 - **Link com imagem:** compartilhar o brand book mostra o print do site (o letreiro com a mascote),
