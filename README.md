@@ -159,6 +159,8 @@ copiam o arquivo para dentro do projeto (ícone de app vai no pacote, não na re
 | Arte da Play Store de cada app | `brand/apps/{sync,reader}/feature-graphic-{logo,mascot}.png` |
 | Imagem de compartilhamento de cada app | `brand/apps/{sync,reader}/share-1200x630.png` (`og:image`) |
 | Banners de cada app, com os prints | `brand/apps/{sync,reader}/banners/<rede>-<largura>x<altura>.png` |
+| Prévia 16:9 de cada app | `brand/apps/sync/preview-1920x1080.png`, `brand/apps/reader/preview-{android,desktop}-1920x1080.png` |
+| Prints dos apps | `brand/apps/reader/prints/{android,desktop}/<tela>-screen.png`, `brand/apps/sync/prints/{page-list,popup-list,popup-media}.png` |
 | Banners das redes | `brand/banners/{github-2560x1280,x-3000x1000,linkedin-3168x792,facebook-1702x630,youtube-5120x2880,instagram-2160x2160}.png` |
 | Zips | `downloads/acerola-{brand,template,skills,logos,icons,banners,css,fonts}.zip` |
 

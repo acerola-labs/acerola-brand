@@ -201,6 +201,26 @@
 						['Desktop e Android', 'Peer to peer', 'Sem nuvem', 'Sem conta', 'Seus dados', 'Código aberto']
 					]
 				},
+				'reader-android': {
+					name: 'Reader · Android',
+					tagline: 'Seus quadrinhos e mangás no bolso',
+					lead: 'A biblioteca de CBZ e CBR do celular, com capas, capítulos e histórico, sincronizada com o desktop por P2P.',
+					stickers: ['Android', 'P2P', 'Open source'],
+					tapes: [
+						['Quadrinhos', 'Mangá', 'Mais um capítulo', 'CBZ e CBR', 'Continuar lendo', 'No bolso'],
+						['Android', 'Peer to peer', 'Sem nuvem', 'Sem conta', 'Seus dados', 'Código aberto']
+					]
+				},
+				'reader-desktop': {
+					name: 'Reader · Desktop',
+					tagline: 'Sua biblioteca na tela grande',
+					lead: 'CBZ, CBR e PDF no Windows, com a biblioteca local e o progresso indo direto para o celular por P2P.',
+					stickers: ['Desktop', 'P2P', 'Open source'],
+					tapes: [
+						['Quadrinhos', 'Mangá', 'Mais um capítulo', 'CBZ, CBR e PDF', 'Continuar lendo', 'Tela grande'],
+						['Desktop', 'Peer to peer', 'Sem nuvem', 'Sem conta', 'Seus dados', 'Código aberto']
+					]
+				},
 				sync: {
 					name: 'Sync',
 					tagline: 'Sua lista do AniList, marcada sozinha',
@@ -223,6 +243,7 @@
 				facebook: { w: 1702, h: 630, safe: [0.1, 0.08, 0.9, 0.72] },
 				youtube: { w: 5120, h: 2880, safe: [0.205, 0.36, 0.795, 0.64] },
 				instagram: { w: 2160, h: 2160, safe: [0.08, 0.06, 0.92, 0.8], stacked: true },
+				preview: { w: 1920, h: 1080, safe: [0.06, 0.07, 0.95, 0.76] },
 				share: { w: 1200, h: 630, safe: [0.06, 0.07, 0.95, 0.75] }
 			};
 
@@ -231,6 +252,13 @@
 				reader: [
 					{ src: 'prints/reader/desktop-library.png', ratio: 1000 / 720, h: 78, right: 24, top: 4, radius: 2.2 },
 					{ src: 'prints/reader/android-library.jpg', ratio: 634 / 1378, h: 96, right: 0, top: 2, phone: true }
+				],
+				'reader-android': [
+					{ src: 'prints/reader/android-library.jpg', ratio: 634 / 1378, h: 96, right: 26, top: 0, phone: true },
+					{ src: 'prints/reader/android-reader.png', ratio: 634 / 1378, h: 96, right: 0, top: 4, phone: true }
+				],
+				'reader-desktop': [
+					{ src: 'prints/reader/desktop-library.png', ratio: 1000 / 720, h: 94, right: 0, top: 3, radius: 2.2 }
 				],
 				sync: [
 					{ src: 'prints/sync/page-list.png', ratio: 1380 / 960, h: 80, right: 16, top: 4, radius: 2 },
