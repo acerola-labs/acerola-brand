@@ -1,7 +1,8 @@
-// Gera os banners e a imagem de compartilhamento de cada app a partir do app-art.html, em
-// acerola-brand/static/brand/apps/<app>/ (banners/<rede>-<largura>x<altura>.png e share-1200x630.png).
+// Gera os banners, a imagem de compartilhamento e a prévia 16:9 de cada app a partir do
+// app-art.html, em acerola-brand/static/brand/apps/<app>/ (banners/<rede>-<largura>x<altura>.png,
+// share-1200x630.png e preview-1920x1080.png; o Reader tem também preview-android-… e preview-desktop-…).
 //
-//   node docs/art/source/render-art.mjs [reader|sync]
+//   node docs/art/source/render-art.mjs [reader|sync|reader-android|reader-desktop]
 //
 // Sem dependência: abre o Chrome sem janela e fala com ele pelo protocolo de depuração (CDP).
 // O Chrome é procurado nos lugares de sempre; CHROME=<caminho> escolhe outro.
@@ -22,9 +23,30 @@ const FORMATS = {
 	facebook: [1702, 630],
 	youtube: [5120, 2880],
 	instagram: [2160, 2160],
-	share: [1200, 630]
+	share: [1200, 630],
+	preview: [1920, 1080]
 };
-const APPS = process.argv[2] ? [process.argv[2]] : ['reader', 'sync'];
+
+/**
+ * What each app renders and where it goes. The Reader's platforms (android, desktop) only get
+ * their own preview, in the Reader's folder: preview-<platform>-1920x1080.png.
+ */
+const TARGETS = {
+	reader: { dir: 'reader', formats: Object.keys(FORMATS) },
+	sync: { dir: 'sync', formats: Object.keys(FORMATS) },
+	'reader-android': { dir: 'reader', formats: ['preview'], suffix: 'android' },
+	'reader-desktop': { dir: 'reader', formats: ['preview'], suffix: 'desktop' }
+};
+const APPS = process.argv[2] ? [process.argv[2]] : Object.keys(TARGETS);
+
+/** Where a format of an app is saved, inside acerola-brand/static/brand/apps/. */
+function outPath(app, format, [width, height]) {
+	const { dir, suffix } = TARGETS[app];
+	const size = `${width}x${height}`;
+	if (format === 'share') return join(apps, dir, `share-${size}.png`);
+	if (format === 'preview') return join(apps, dir, `preview-${suffix ? `${suffix}-` : ''}${size}.png`);
+	return join(apps, dir, 'banners', `${format}-${size}.png`);
+}
 
 const chrome = [
 	process.env.CHROME,
@@ -71,8 +93,9 @@ try {
 		});
 
 	for (const app of APPS) {
-		mkdirSync(join(apps, app, 'banners'), { recursive: true });
-		for (const [format, [width, height]] of Object.entries(FORMATS)) {
+		mkdirSync(join(apps, TARGETS[app].dir, 'banners'), { recursive: true });
+		for (const format of TARGETS[app].formats) {
+			const [width, height] = FORMATS[format];
 			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
 			const url = new URL(pathToFileURL(join(here, 'app-art.html')).href);
 			url.search = new URLSearchParams({ app, format }).toString();
@@ -83,10 +106,7 @@ try {
 				awaitPromise: true
 			});
 			const { data } = await send('Page.captureScreenshot', { format: 'png' });
-			const out =
-				format === 'share'
-					? join(apps, app, `share-${width}x${height}.png`)
-					: join(apps, app, 'banners', `${format}-${width}x${height}.png`);
+			const out = outPath(app, format, [width, height]);
 			writeFileSync(out, Buffer.from(data, 'base64'));
 			console.log(out.slice(out.indexOf('brand')));
 		}
