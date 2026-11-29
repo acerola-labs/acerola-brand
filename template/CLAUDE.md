@@ -35,7 +35,7 @@ Antes de mexer, carregue a skill certa e siga-a:
 
 ## Deste projeto
 
-<!-- Regras que só valem aqui: arquitetura (docs/ARQUITETURA.md), limites de API, dados… -->
+<!-- Regras que só valem aqui: arquitetura (docs/architecture.md), limites de API, dados… -->
 
 ## Desvios do padrão
 

@@ -29,7 +29,7 @@ export const TREE = `<repo>/
 ├── <app>/                 one folder per app (name = commit scope)
 │   └── messages/          pt-br.json · en.json (i18n)
 ├── lib/<name>/            library shared between apps
-├── docs/                  ARQUITETURA.md, guides and README images
+├── docs/                  architecture.md, guides and README images
 ├── scripts/
 │   ├── git/               branch-guard.sh · commit-msg.mjs · setup-git.mjs
 │   ├── design/            check-design.mjs
