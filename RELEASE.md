@@ -1,5 +1,11 @@
 # Versões
 
+## 0.13.0 · 29 nov 2026
+
+- **Artes dos apps com os prints de verdade:** os banners, as prévias e as imagens de
+  compartilhamento do Reader e do Sync saem dos prints guardados no repositório de cada app, sem
+  cópia no brand e sem recorte.
+
 ## 0.12.0 · 29 nov 2026
 
 - **Prints só do app atual, com nome padrão:** `brand/apps/<app>/prints/<grupo>/<tela>.png`
