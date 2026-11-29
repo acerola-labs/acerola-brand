@@ -19,6 +19,9 @@
 	/** The same page in every locale, for hreflang; the path with no prefix follows the cookie. */
 	const path = $derived(deLocalizeHref(page.url.pathname));
 
+	/** Print of the brand book for link previews (brand/apps/brand/ on the CDN). */
+	const SHARE_IMAGE = `${__ASSETS_URL__ || __SITE_URL__}/brand/apps/brand/share-2400x1260.png`;
+
 	let main = $state<HTMLElement>();
 	usePageTransition(() => main);
 </script>
@@ -47,6 +50,12 @@
 	<meta property="og:site_name" content="Acerola" />
 	<meta property="og:title" content={m['site.title']()} />
 	<meta property="og:description" content={m['site.description']()} />
+	<!-- Link previews need an absolute address: the CDN when there is one, the site otherwise. -->
+	<meta property="og:image" content={SHARE_IMAGE} />
+	<meta property="og:image:width" content="2400" />
+	<meta property="og:image:height" content="1260" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={SHARE_IMAGE} />
 </svelte:head>
 
 <!-- Opening of the app: the acerola is drawn in the middle, then the content comes in. -->
