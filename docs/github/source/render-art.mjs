@@ -2,7 +2,7 @@
 // app-art.html, em acerola-brand/static/brand/apps/<app>/ (banners/<rede>-<largura>x<altura>.png,
 // share-1200x630.png e preview-1920x1080.png; o Reader tem também preview-android-… e preview-desktop-…).
 //
-//   node docs/art/source/render-art.mjs [reader|sync|reader-android|reader-desktop]
+//   node docs/github/source/render-art.mjs [reader|sync|reader-android|reader-desktop]
 //
 // Sem dependência: abre o Chrome sem janela e fala com ele pelo protocolo de depuração (CDP).
 // O Chrome é procurado nos lugares de sempre; CHROME=<caminho> escolhe outro.

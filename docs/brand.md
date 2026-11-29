@@ -74,10 +74,15 @@ em `brand/banners/<rede>-<largura>x<altura>.png` e no `acerola-banners.zip`.
 
 Cada app tem também os seus, com os prints do app no lugar da mascote, em
 `brand/apps/<app>/banners/`, e a imagem de compartilhamento (`og:image`) em
-`brand/apps/<app>/share-1200x630.png`. Saem do [`docs/art/source/app-art.html`](art/source/app-art.html)
-com os prints de `docs/art/source/prints/<app>/`: trocou um print, rode
-`node docs/art/source/render-art.mjs` e confira as imagens. A área segura de cada rede (foto de
+`brand/apps/<app>/share-1200x630.png`. Saem do [`docs/github/source/app-art.html`](github/source/app-art.html)
+com os prints de `docs/github/ptbr/prints/<grupo>/<tela>.png` (`android`, `desktop`, `extension`): trocou um print, rode
+`node docs/github/source/render-art.mjs` e confira as imagens. A área segura de cada rede (foto de
 perfil do X e do LinkedIn, o miolo do YouTube) está no próprio HTML.
+
+Imagem de compartilhamento (`og:image`) de todo site: **1200×630 (1.91:1), PNG com paleta, até
+300 KB** (acima disso o WhatsApp não mostra a prévia). Ficam em `brand/apps/<app>/share-1200x630.png`
+(`hub` para a página inicial do acerola.app, `brand` para o brand book). O render sai em PNG cheio:
+reduza com paleta (`sharp(…).png({ palette: true, quality: 92 })`) antes de publicar.
 
 <p align="center">
   <img src="https://cdn.acerola.app/brand/apps/reader/banners/github-2560x1280.png" alt="Banner do Acerola Reader" width="49%">
