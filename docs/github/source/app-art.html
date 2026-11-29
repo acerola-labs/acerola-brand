@@ -247,22 +247,23 @@
 				share: { w: 1200, h: 630, safe: [0.06, 0.07, 0.95, 0.75] }
 			};
 
-			// The prints and where they sit, in units of the prints area's height (d).
+			// The prints and where they sit, in units of the prints area's height (d). They come straight
+			// from each app's repository on GitHub (docs/github/ptbr/prints/), the only copy of them.
 			const SHOTS = {
 				reader: [
-					{ src: '../ptbr/prints/desktop/library.png', ratio: 1000 / 720, h: 78, right: 24, top: 4, radius: 2.2 },
-					{ src: '../ptbr/prints/android/library.png', ratio: 634 / 1378, h: 96, right: 0, top: 2, phone: true }
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/desktop/library.png', ratio: 1440 / 900, h: 78, right: 24, top: 4, radius: 2.2 },
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/android/library.png', ratio: 634 / 1378, h: 96, right: 0, top: 2, phone: true }
 				],
 				'reader-android': [
-					{ src: '../ptbr/prints/android/library.png', ratio: 634 / 1378, h: 96, right: 26, top: 0, phone: true },
-					{ src: '../ptbr/prints/android/reader.png', ratio: 634 / 1378, h: 96, right: 0, top: 4, phone: true }
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/android/library.png', ratio: 634 / 1378, h: 96, right: 26, top: 0, phone: true },
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/android/reader.png', ratio: 634 / 1378, h: 96, right: 0, top: 4, phone: true }
 				],
 				'reader-desktop': [
-					{ src: '../ptbr/prints/desktop/library.png', ratio: 1000 / 720, h: 94, right: 0, top: 3, radius: 2.2 }
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/desktop/library.png', ratio: 1440 / 900, h: 94, right: 0, top: 3, radius: 2.2 }
 				],
 				sync: [
-					{ src: '../ptbr/prints/extension/page-list.png', ratio: 1380 / 960, h: 80, right: 16, top: 4, radius: 2 },
-					{ src: '../ptbr/prints/extension/popup-list.png', ratio: 440 / 600, h: 72, right: 0, top: 26, radius: 3 }
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-sync/main/docs/github/ptbr/prints/extension/page-list.png', ratio: 2499 / 1251, h: 80, right: 16, top: 4, radius: 2 },
+					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-sync/main/docs/github/ptbr/prints/extension/popup-list.png', ratio: 440 / 600, h: 72, right: 0, top: 26, radius: 3 }
 				]
 			};
 

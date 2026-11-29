@@ -11,10 +11,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const apps = join(here, '../../../acerola-brand/static/brand/apps');
+// sharp is a dev dependency of the site (acerola-brand/package.json).
+const sharp = createRequire(join(here, '../../../acerola-brand/package.json'))('sharp');
 
 const FORMATS = {
 	github: [2560, 1280],
@@ -107,7 +110,13 @@ try {
 			});
 			const { data } = await send('Page.captureScreenshot', { format: 'png' });
 			const out = outPath(app, format, [width, height]);
-			writeFileSync(out, Buffer.from(data, 'base64'));
+			const png = Buffer.from(data, 'base64');
+			// Link previews: PNG with a palette, under 300 KB (WhatsApp shows no preview above that).
+			if (format === 'share') {
+				const small = await sharp(png).png({ palette: true, quality: 92, effort: 10 }).toBuffer();
+				if (small.length > 300 * 1024) throw new Error(`${out}: ${small.length} bytes, over 300 KB`);
+				writeFileSync(out, small);
+			} else writeFileSync(out, png);
 			console.log(out.slice(out.indexOf('brand')));
 		}
 	}
