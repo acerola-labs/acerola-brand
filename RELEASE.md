@@ -1,5 +1,10 @@
 # Versões
 
+## 0.9.1 · 28 nov 2026
+
+- **Banners do Sync com os prints novos:** os banners das redes e a imagem de compartilhamento do
+  Acerola Sync mostram a extensão como ela está hoje.
+
 ## 0.9.0 · 28 nov 2026
 
 - **Banners de cada app com os prints:** o Acerola Reader e o Acerola Sync ganham os seus banners
