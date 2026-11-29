@@ -1,5 +1,10 @@
 # Versões
 
+## 0.11.0 · 29 nov 2026
+
+- **Link com imagem:** compartilhar o brand book mostra o print do site (o letreiro com a mascote),
+  em `brand/apps/brand/share-2400x1260.png`. Antes o link saía sem imagem.
+
 ## 0.10.0 · 29 nov 2026
 
 - **Prévia de cada app:** uma imagem 16:9 do Acerola Sync, do Reader no Android (os dois celulares)
