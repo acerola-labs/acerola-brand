@@ -1,5 +1,12 @@
 # Versões
 
+## 0.10.0 · 29 nov 2026
+
+- **Prévia de cada app:** uma imagem 16:9 do Acerola Sync, do Reader no Android (os dois celulares)
+  e do Reader no desktop (a janela), para sites e portfólios.
+- **Prints dos apps na CDN:** as telas do Reader (Android e desktop) e da extensão do Sync, com as
+  telas novas da biblioteca, do leitor, do histórico e das configurações.
+
 ## 0.9.1 · 28 nov 2026
 
 - **Banners do Sync com os prints novos:** os banners das redes e a imagem de compartilhamento do
