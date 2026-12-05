@@ -1,5 +1,21 @@
 # Versões
 
+## 0.15.0 · 5 dez 2026
+
+- **CDN em árvore por assunto, estilo e formato:** sai o prefixo `brand/` e a pasta `apps/`. Cada coisa tem
+  um endereço só, e um app novo não cria pasta: `logos/<acerola|mascot>/<default|pixel>/svg/<forma>.svg`,
+  `icons/<assunto>/<estilo>/<plataforma>/…`, `banners/<app>/<rede|share|playstore|preview>/…`,
+  `prints/<app>/<grupo>/<tela>.png`, `css/`, `fonts/` e `tokens.json`. **Quebra:** todo app que apontava para
+  `cdn.acerola.app/brand/…` precisa trocar o endereço. A arte da Play Store de cada app vai para
+  `banners/<app>/playstore/` e o `acerola-logo-sync.svg` (igual ao foreground) sai.
+- **Mascote pixel do Crew:** a mascote em pixel art, só de quadrados, com o personagem inteiro, o rosto em
+  ícone e a versão de uma cor, e os ícones de app de todas as plataformas, junto do ícone pixel da
+  0.14.0, no estilo `pixel` das mesmas pastas.
+- **Brand book:** a seção "Variantes de app" mostra o estilo pixel do ícone e da mascote, e os pacotes de
+  ícone ganham o da mascote pixel. Os zips seguem a nova árvore.
+- **Padrão:** a `acerola-design` traz a árvore da CDN e a regra de que app novo só cria
+  `banners/<app>/` e `prints/<app>/`.
+
 ## 0.14.0 · 5 dez 2026
 
 - **Acerola Crew:** a logo da acerola em pixel art (só quadrados, sem traço, curva ou degradê), com o

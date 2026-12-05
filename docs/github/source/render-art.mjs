@@ -1,6 +1,6 @@
 // Gera os banners, a imagem de compartilhamento e a prévia 16:9 de cada app a partir do
-// app-art.html, em acerola-brand/static/brand/apps/<app>/ (banners/<rede>-<largura>x<altura>.png,
-// share-1200x630.png e preview-1920x1080.png; o Reader tem também preview-android-… e preview-desktop-…).
+// app-art.html, em acerola-brand/static/banners/<app>/ (<rede>/<largura>x<altura>.png,
+// share/1200x630.png e preview/<grupo>/1920x1080.png; o Reader tem a prévia do android e do desktop).
 //
 //   node docs/github/source/render-art.mjs [reader|sync|reader-android|reader-desktop]
 //
@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const apps = join(here, '../../../acerola-brand/static/brand/apps');
+const banners = join(here, '../../../acerola-brand/static/banners');
 // sharp is a dev dependency of the site (acerola-brand/package.json).
 const sharp = createRequire(join(here, '../../../acerola-brand/package.json'))('sharp');
 
@@ -31,24 +31,23 @@ const FORMATS = {
 };
 
 /**
- * What each app renders and where it goes. The Reader's platforms (android, desktop) only get
- * their own preview, in the Reader's folder: preview-<platform>-1920x1080.png.
+ * What each app renders and where it goes. A preview goes in a folder of the platform it shows
+ * (`group`): the Sync's extension, the Reader's android and desktop.
  */
 const TARGETS = {
-	reader: { dir: 'reader', formats: Object.keys(FORMATS) },
-	sync: { dir: 'sync', formats: Object.keys(FORMATS) },
-	'reader-android': { dir: 'reader', formats: ['preview'], suffix: 'android' },
-	'reader-desktop': { dir: 'reader', formats: ['preview'], suffix: 'desktop' }
+	reader: { dir: 'reader', formats: Object.keys(FORMATS).filter((format) => format !== 'preview') },
+	sync: { dir: 'sync', formats: Object.keys(FORMATS), group: 'extension' },
+	'reader-android': { dir: 'reader', formats: ['preview'], group: 'android' },
+	'reader-desktop': { dir: 'reader', formats: ['preview'], group: 'desktop' }
 };
 const APPS = process.argv[2] ? [process.argv[2]] : Object.keys(TARGETS);
 
-/** Where a format of an app is saved, inside acerola-brand/static/brand/apps/. */
+/** Where a format of an app is saved, inside acerola-brand/static/banners/<app>/. */
 function outPath(app, format, [width, height]) {
-	const { dir, suffix } = TARGETS[app];
+	const { dir, group } = TARGETS[app];
 	const size = `${width}x${height}`;
-	if (format === 'share') return join(apps, dir, `share-${size}.png`);
-	if (format === 'preview') return join(apps, dir, `preview-${suffix ? `${suffix}-` : ''}${size}.png`);
-	return join(apps, dir, 'banners', `${format}-${size}.png`);
+	if (format === 'preview') return join(banners, dir, 'preview', group, `${size}.png`);
+	return join(banners, dir, format, `${size}.png`);
 }
 
 const chrome = [
@@ -96,7 +95,6 @@ try {
 		});
 
 	for (const app of APPS) {
-		mkdirSync(join(apps, TARGETS[app].dir, 'banners'), { recursive: true });
 		for (const format of TARGETS[app].formats) {
 			const [width, height] = FORMATS[format];
 			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
@@ -110,6 +108,7 @@ try {
 			});
 			const { data } = await send('Page.captureScreenshot', { format: 'png' });
 			const out = outPath(app, format, [width, height]);
+			mkdirSync(dirname(out), { recursive: true });
 			const png = Buffer.from(data, 'base64');
 			// Link previews: PNG with a palette, under 300 KB (WhatsApp shows no preview above that).
 			if (format === 'share') {

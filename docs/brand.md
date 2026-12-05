@@ -12,7 +12,7 @@ Escuro é o padrão. Divertido na marca (mascote, Titan One, adesivo, fita) e s�
 ## Ícone e mascote
 
 A acerola é o ícone; a mascote é a personalidade. O ícone de app é sempre o
-`acerola-logo-foreground.svg`; o `acerola-logo.svg`, com fundo, é só imagem (README, post). A
+`logos/acerola/default/svg/foreground.svg`; o `plate.svg`, com fundo, é só imagem (README, post). A
 mascote entra em boas-vindas, vazio, perfil, aviso e hero, e nunca vira ícone de app. Nenhum dos
 dois é recolorido, esticado, girado ou redesenhado.
 
@@ -58,13 +58,15 @@ Raios `sheet` (32px), `card` (28px), `tile` (24px), `inner` (16px) e `full`. Dua
 
 ## Ícones de app
 
-Os ícones para Android e Android TV, iOS, macOS, tvOS, watchOS, web e Play Store, gerados do
+Os ícones para Android e Android TV, iOS, macOS, tvOS, watchOS e web, gerados do
 ícone foreground, com cantos arredondados. O Acerola Sync e o Acerola Reader usam os mesmos ícones;
-só a arte da Play Store muda, em `brand/apps/<app>/feature-graphic-{logo,mascot}.png`.
+só a arte da Play Store muda, em `banners/<app>/playstore/{acerola,mascot}/1024x500.png`.
 
-Um app pode ter a sua variante do ícone, desde que parta da acerola. O Acerola Crew usa a acerola em
-pixel art (só quadrados, sem traço, curva ou degradê), com os mesmos formatos em
-`brand/apps/crew/icons/` e os SVGs em `brand/apps/crew/logo/`.
+Um app pode ter a sua variante do ícone, desde que parta da acerola. O Acerola Crew usa a acerola e a
+mascote em pixel art (só quadrados, sem traço, curva ou degradê), com os mesmos formatos em
+`icons/acerola/pixel/` e `icons/mascot/pixel/`, e os SVGs em `logos/acerola/pixel/svg/` e
+`logos/mascot/pixel/svg/`. O estilo é uma pasta (`default` ou `pixel`), não um app: qualquer app usa os
+mesmos endereços.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="github/ptbr/prints/dark/home-icons.webp">
@@ -74,23 +76,23 @@ pixel art (só quadrados, sem traço, curva ou degradê), com os mesmos formatos
 ## Banners
 
 A capa de cada rede (GitHub, X, LinkedIn, Facebook, YouTube e Instagram) no tamanho que ela pede,
-em `brand/banners/<rede>-<largura>x<altura>.png` e no `acerola-banners.zip`.
+em `banners/acerola/<rede>/<largura>x<altura>.png` e no `acerola-banners.zip`.
 
 Cada app tem também os seus, com os prints do app no lugar da mascote, em
-`brand/apps/<app>/banners/`, e a imagem de compartilhamento (`og:image`) em
-`brand/apps/<app>/share-1200x630.png`. Saem do [`docs/github/source/app-art.html`](github/source/app-art.html)
+`banners/<app>/<rede>/`, e a imagem de compartilhamento (`og:image`) em
+`banners/<app>/share/1200x630.png`. Saem do [`docs/github/source/app-art.html`](github/source/app-art.html)
 com os prints lidos direto do GitHub de cada app (`acerola-reader` e `acerola-sync`, em `docs/github/ptbr/prints/<grupo>/<tela>.png`), a única cópia deles: trocou um print no repo do app, rode
 `node docs/github/source/render-art.mjs` e confira as imagens. A área segura de cada rede (foto de
 perfil do X e do LinkedIn, o miolo do YouTube) está no próprio HTML.
 
 Imagem de compartilhamento (`og:image`) de todo site: **1200×630 (1.91:1), PNG com paleta, até
-300 KB** (acima disso o WhatsApp não mostra a prévia). Ficam em `brand/apps/<app>/share-1200x630.png`
+300 KB** (acima disso o WhatsApp não mostra a prévia). Ficam em `banners/<app>/share/1200x630.png`
 (`hub` para a página inicial do acerola.app, `brand` para o brand book). O `render-art.mjs` já sai com paleta e recusa
 imagem acima de 300 KB.
 
 <p align="center">
-  <img src="https://cdn.acerola.app/brand/apps/reader/banners/github-2560x1280.png" alt="Banner do Acerola Reader" width="49%">
-  <img src="https://cdn.acerola.app/brand/apps/sync/banners/github-2560x1280.png" alt="Banner do Acerola Sync" width="49%">
+  <img src="https://cdn.acerola.app/banners/reader/github/2560x1280.png" alt="Banner do Acerola Reader" width="49%">
+  <img src="https://cdn.acerola.app/banners/sync/github/2560x1280.png" alt="Banner do Acerola Sync" width="49%">
 </p>
 
 <picture>

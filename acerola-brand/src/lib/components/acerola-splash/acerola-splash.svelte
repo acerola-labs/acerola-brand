@@ -2,7 +2,7 @@
 	import gsap from 'gsap';
 	import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 	import { onMount } from 'svelte';
-	import AcerolaLogo from '../../../../static/brand/logo/acerola-logo-foreground.svg?component';
+	import AcerolaLogo from '../../../../static/logos/acerola/default/svg/foreground.svg?component';
 
 	let {
 		ui
