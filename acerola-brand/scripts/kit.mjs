@@ -196,7 +196,8 @@ const ZIPS = {
 	'acerola-logos.zip': () =>
 		collect([
 			[join(brand, 'logo'), 'acerola-logos/logo'],
-			[join(brand, 'mascot'), 'acerola-logos/mascot']
+			[join(brand, 'mascot'), 'acerola-logos/mascot'],
+			[join(brand, 'apps', 'crew', 'logo'), 'acerola-logos/crew']
 		]),
 	'acerola-icons.zip': () =>
 		collect([

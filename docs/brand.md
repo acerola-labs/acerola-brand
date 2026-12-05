@@ -62,6 +62,10 @@ Os ícones para Android e Android TV, iOS, macOS, tvOS, watchOS, web e Play Stor
 ícone foreground, com cantos arredondados. O Acerola Sync e o Acerola Reader usam os mesmos ícones;
 só a arte da Play Store muda, em `brand/apps/<app>/feature-graphic-{logo,mascot}.png`.
 
+Um app pode ter a sua variante do ícone, desde que parta da acerola. O Acerola Crew usa a acerola em
+pixel art (só quadrados, sem traço, curva ou degradê), com os mesmos formatos em
+`brand/apps/crew/icons/` e os SVGs em `brand/apps/crew/logo/`.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="github/ptbr/prints/dark/home-icons.webp">
   <img alt="Ícones de app para Android, iOS e web" src="github/ptbr/prints/light/home-icons.webp">

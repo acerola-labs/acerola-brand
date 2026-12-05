@@ -73,7 +73,11 @@
 		"brand": {
 			"eyebrow": "Brand",
 			"title": "Icon and mascot",
-			"lead": "The acerola is the icon: app, favicon, tab and notification. The mascot is the personality: welcome, empty state, profile and notices. Use the files as they are."
+			"lead": "The acerola is the icon: app, favicon, tab and notification. The mascot is the personality: welcome, empty state, profile and notices. Use the files as they are.",
+			"variants": {
+				"title": "App variants",
+				"lead": "An app can have its own version of the icon, as long as it starts from the acerola. Acerola Crew uses the acerola in pixel art, built only from squares: no strokes, no curves and no gradients."
+			}
 		},
 		"type": {
 			"eyebrow": "Typography",
@@ -258,9 +262,26 @@
 		},
 		"alt": "Acerola mascot"
 	},
+	"variants": {
+		"crew": {
+			"icon": {
+				"title": "Crew: pixel icon",
+				"use": "The Acerola Crew app icon: favicon, tab and notification."
+			},
+			"plate": {
+				"title": "Crew: pixel icon with background",
+				"use": "Image only (README, post, cover). For an app icon, use the foreground."
+			},
+			"mono": {
+				"title": "Crew: monochrome pixel icon",
+				"use": "Android 13+ themed icon and single-color uses."
+			}
+		}
+	},
 	"packs": {
 		"icon": "Icon (acerola)",
-		"mascot": "Mascot"
+		"mascot": "Mascot",
+		"crew": "Pixel icon (Crew)"
 	},
 	"downloads": {
 		"brand": {
