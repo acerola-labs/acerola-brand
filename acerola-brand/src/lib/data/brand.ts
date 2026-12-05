@@ -163,6 +163,21 @@ export const VARIANTS: Piece[] = [
 		title: m['variants.crew.mono.title'],
 		file: '/brand/apps/crew/logo/acerola-crew-logo-monochrome.svg',
 		use: m['variants.crew.mono.use']
+	},
+	{
+		title: m['variants.crew.mascot.title'],
+		file: '/brand/apps/crew/mascot/acerola-crew-mascot.svg',
+		use: m['variants.crew.mascot.use']
+	},
+	{
+		title: m['variants.crew.mascotIcon.title'],
+		file: '/brand/apps/crew/mascot/acerola-crew-mascot-icon.svg',
+		use: m['variants.crew.mascotIcon.use']
+	},
+	{
+		title: m['variants.crew.mascotMono.title'],
+		file: '/brand/apps/crew/mascot/acerola-crew-mascot-monochrome.svg',
+		use: m['variants.crew.mascotMono.use']
 	}
 ];
 
@@ -195,6 +210,12 @@ export const ICON_PACKS = [
 		title: m['packs.crew'],
 		base: '/brand/apps/crew/icons',
 		preview: '/brand/apps/crew/icons/web/icon-512.png',
+		platforms: ICON_PLATFORMS.filter((platform) => platform !== 'play-store')
+	},
+	{
+		title: m['packs.crewMascot'],
+		base: '/brand/apps/crew/mascot/icons',
+		preview: '/brand/apps/crew/mascot/icons/web/icon-512.png',
 		platforms: ICON_PLATFORMS.filter((platform) => platform !== 'play-store')
 	}
 ] as const;

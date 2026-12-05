@@ -197,7 +197,19 @@ const ZIPS = {
 		collect([
 			[join(brand, 'logo'), 'acerola-logos/logo'],
 			[join(brand, 'mascot'), 'acerola-logos/mascot'],
-			[join(brand, 'apps', 'crew', 'logo'), 'acerola-logos/crew']
+			[join(brand, 'apps', 'crew', 'logo'), 'acerola-logos/crew'],
+			[
+				join(brand, 'apps', 'crew', 'mascot', 'acerola-crew-mascot.svg'),
+				'acerola-logos/crew/acerola-crew-mascot.svg'
+			],
+			[
+				join(brand, 'apps', 'crew', 'mascot', 'acerola-crew-mascot-icon.svg'),
+				'acerola-logos/crew/acerola-crew-mascot-icon.svg'
+			],
+			[
+				join(brand, 'apps', 'crew', 'mascot', 'acerola-crew-mascot-monochrome.svg'),
+				'acerola-logos/crew/acerola-crew-mascot-monochrome.svg'
+			]
 		]),
 	'acerola-icons.zip': () =>
 		collect([

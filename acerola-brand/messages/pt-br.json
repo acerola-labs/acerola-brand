@@ -76,7 +76,7 @@
 			"lead": "A acerola é o ícone: app, favicon, aba e notificação. A mascote é a personalidade: boas-vindas, estado vazio, perfil e avisos. Use os arquivos como estão.",
 			"variants": {
 				"title": "Variantes de app",
-				"lead": "Um app pode ter a sua versão do ícone, desde que parta da acerola. O Acerola Crew usa a acerola em pixel art, feita só de quadrados: sem traço, sem curva e sem degradê."
+				"lead": "Um app pode ter a sua versão do ícone, desde que parta da acerola. O Acerola Crew usa a acerola e a mascote em pixel art, feitas só de quadrados: sem traço, sem curva e sem degradê."
 			}
 		},
 		"type": {
@@ -275,13 +275,26 @@
 			"mono": {
 				"title": "Crew: ícone pixel monocromático",
 				"use": "Ícone temático do Android 13+ e usos de uma cor."
+			},
+			"mascot": {
+				"title": "Crew: mascote pixel",
+				"use": "Boas-vindas, estado vazio, perfil e avisos do Crew. Nunca como ícone de app."
+			},
+			"mascotIcon": {
+				"title": "Crew: mascote pixel em ícone",
+				"use": "O rosto da mascote em pixel, com fundo, para avatar e redes."
+			},
+			"mascotMono": {
+				"title": "Crew: mascote pixel monocromática",
+				"use": "Silhueta de uma cor da mascote do Crew."
 			}
 		}
 	},
 	"packs": {
 		"icon": "Ícone (acerola)",
 		"mascot": "Mascote",
-		"crew": "Ícone pixel (Crew)"
+		"crew": "Ícone pixel (Crew)",
+		"crewMascot": "Mascote pixel (Crew)"
 	},
 	"downloads": {
 		"brand": {
