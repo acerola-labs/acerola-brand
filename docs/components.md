@@ -33,11 +33,11 @@ copiar. O print é o começo da página.
 ## Usar
 
 ```html
-<link rel="stylesheet" href="https://cdn.acerola.app/brand/css/acerola.css" />
+<link rel="stylesheet" href="https://cdn.acerola.app/css/acerola.css" />
 ```
 
 ```css
 @import 'tailwindcss';
-@import 'https://cdn.acerola.app/brand/css/tailwind.css';
-@import 'https://cdn.acerola.app/brand/css/components.css';
+@import 'https://cdn.acerola.app/css/tailwind.css';
+@import 'https://cdn.acerola.app/css/components.css';
 ```
