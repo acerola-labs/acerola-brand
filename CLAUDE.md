@@ -37,7 +37,8 @@ Antes de mexer, carregue a skill certa e siga-a:
 
 ## Deste projeto
 
-- `acerola-brand/static/brand/` é o que se entrega (css, fontes, ícone, mascote, ícones de app).
+- `acerola-brand/static/` é o que se entrega, na mesma árvore da CDN (`css`, `fonts`, `logos`, `icons`,
+  `banners`, `prints` e `tokens.json`).
   Mudou a marca? Muda ali, e o site muda junto.
 - As skills e os scripts da raiz são **o padrão**: o `acerola-template.zip` é montado deles por
   `acerola-brand/scripts/kit.mjs`, com os arquivos de `template/` no lugar dos que mudam por projeto.

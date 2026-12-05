@@ -2,7 +2,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { fileUrl } from '#lib/utils/url.util.ts';
 
-	const mascot = fileUrl('/brand/mascot/acerola-mascot.svg');
+	const mascot = fileUrl('/logos/mascot/default/svg/foreground.svg');
 
 	const numbers = $derived([
 		{ id: 'apps', value: '4', label: m['landing.numbers.apps'](), tone: 'ac-stat--primary' },

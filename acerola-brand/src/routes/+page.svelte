@@ -23,7 +23,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { absoluteFileUrl, fileUrl } from '#lib/utils/url.util.ts';
-	import tokens from '../../static/brand/tokens.json';
+	import tokens from '../../static/tokens.json';
 
 	const theme = useTheme();
 	const clipboard = useCopy();
@@ -60,18 +60,18 @@
 
 	/** Absolute addresses for the snippets: browser-only (they depend on where the page opened). */
 	let urls = $state({
-		css: '/brand/css/acerola.css',
-		tailwind: '/brand/css/tailwind.css',
-		components: '/brand/css/components.css',
-		tokens: '/brand/tokens.json',
+		css: '/css/acerola.css',
+		tailwind: '/css/tailwind.css',
+		components: '/css/components.css',
+		tokens: '/tokens.json',
 		skills: '/downloads/acerola-skills.zip'
 	});
 	onMount(() => {
 		urls = {
-			css: absoluteFileUrl('/brand/css/acerola.css'),
-			tailwind: absoluteFileUrl('/brand/css/tailwind.css'),
-			components: absoluteFileUrl('/brand/css/components.css'),
-			tokens: absoluteFileUrl('/brand/tokens.json'),
+			css: absoluteFileUrl('/css/acerola.css'),
+			tailwind: absoluteFileUrl('/css/tailwind.css'),
+			components: absoluteFileUrl('/css/components.css'),
+			tokens: absoluteFileUrl('/tokens.json'),
 			skills: absoluteFileUrl('/downloads/acerola-skills.zip')
 		};
 	});
@@ -84,7 +84,7 @@
 <AcerolaHero
 	data={{
 		word: 'Acerola',
-		mascot: fileUrl('/brand/mascot/acerola-mascot.svg'),
+		mascot: fileUrl('/logos/mascot/default/svg/foreground.svg'),
 		tape,
 		next: 'brand',
 		scroll: m['hero.scroll']()
@@ -377,14 +377,19 @@
 	</div>
 	<p class="mt-4 text-sm text-muted-foreground">{m['home.icons.note']()}</p>
 	<div class="mt-8 grid gap-4 md:grid-cols-2">
-		{#each APP_ART as art (art.base)}
+		{#each APP_ART as art (art.id)}
 			<article class="ac-card grid gap-3">
 				<h3 class="ac-section-title m-0">{art.app}</h3>
 				<div class="grid grid-cols-2 gap-3">
-					{#each ['logo', 'mascot'] as variant (variant)}
-						<a href={fileUrl(`${art.base}/feature-graphic-${variant}.png`)} download>
+					{#each ['acerola', 'mascot'] as subject (subject)}
+						<a
+							href={fileUrl(`/banners/${art.id}/playstore/${subject}/1024x500.png`)}
+							download
+						>
 							<img
-								src={fileUrl(`${art.base}/feature-graphic-${variant}.png`)}
+								src={fileUrl(
+									`/banners/${art.id}/playstore/${subject}/1024x500.png`
+								)}
 								alt={m['home.icons.art']({ app: art.app })}
 								class="aspect-[1024/500] w-full rounded-inner object-cover"
 								loading="lazy"
@@ -392,7 +397,7 @@
 						</a>
 					{/each}
 				</div>
-				<code class="text-xs text-muted-foreground">{art.base.slice(1)}/</code>
+				<code class="text-xs text-muted-foreground">banners/{art.id}/playstore/</code>
 			</article>
 		{/each}
 	</div>

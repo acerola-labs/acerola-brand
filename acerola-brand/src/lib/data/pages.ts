@@ -11,16 +11,16 @@ export const PAGES = [
 
 /** The brand files worth pointing at in llms.txt, from the messages that name them. */
 export const FILES = [
-	{ path: '/brand/css/acerola.css', title: m['home.usage.css'] },
-	{ path: '/brand/tokens.json', title: m['home.usage.tokens'] },
-	{ path: '/brand/logo/acerola-logo-foreground.svg', title: m['pieces.icon.title'] },
-	{ path: '/brand/mascot/acerola-mascot.svg', title: m['pieces.mascot.title'] },
-	{ path: '/brand/icons/logo/web/icon-512.png', title: m['home.icons.eyebrow'] },
+	{ path: '/css/acerola.css', title: m['home.usage.css'] },
+	{ path: '/tokens.json', title: m['home.usage.tokens'] },
+	{ path: '/logos/acerola/default/svg/foreground.svg', title: m['pieces.icon.title'] },
+	{ path: '/logos/mascot/default/svg/foreground.svg', title: m['pieces.mascot.title'] },
+	{ path: '/icons/acerola/default/web/icon-512.png', title: m['home.icons.eyebrow'] },
 	{
-		path: '/brand/apps/crew/logo/acerola-crew-logo-foreground.svg',
+		path: '/logos/acerola/pixel/svg/foreground.svg',
 		title: m['variants.crew.icon.title']
 	},
-	{ path: '/brand/banners/github-2560x1280.png', title: m['home.banners.eyebrow'] },
+	{ path: '/banners/acerola/github/2560x1280.png', title: m['home.banners.eyebrow'] },
 	{ path: '/downloads/acerola-brand.zip', title: m['downloads.brand.title'] },
 	{ path: '/downloads/acerola-template.zip', title: m['downloads.template.title'] }
 ];

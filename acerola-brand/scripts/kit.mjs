@@ -1,11 +1,11 @@
 /**
  * Builds the brand book downloads before `vite build` / `vite dev`:
  *
- * - static/brand/tokens.json           tokens.css as JSON (dark, light and shared)
+ * - static/tokens.json                 tokens.css as JSON (dark, light and shared)
  * - static/downloads/*.zip             brand, skills, project template, logos, icons, fonts and css
  * - src/lib/generated/downloads.json   size and file count of each zip, for the page
  *
- * Everything here is generated (git-ignored). Sources: static/brand, .claude/skills and the
+ * Everything here is generated (git-ignored). Sources: static/, .claude/skills and the
  * standard files at the repository root, with template/ on top.
  */
 import { existsSync } from 'node:fs';
@@ -16,7 +16,8 @@ import { zipSync } from 'fflate';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(root, '..');
-const brand = join(root, 'static', 'brand');
+/** What the CDN serves: static/ minus the generated downloads/. */
+const brand = join(root, 'static');
 const skills = join(repo, '.claude', 'skills');
 const downloads = join(root, 'static', 'downloads');
 const generated = join(root, 'src', 'lib', 'generated');
@@ -180,12 +181,16 @@ const template = async (prefix) => ({
 	...(await skillExtras(`${prefix}/.claude/skills`))
 });
 
+/** The brand files the CDN serves, one entry each: css, fonts, logos, icons, banners, prints and tokens. */
+const brandFiles = (prefix) =>
+	['css', 'fonts', 'logos', 'icons', 'banners', 'prints', 'tokens.json'].map((name) => [
+		join(brand, name),
+		`${prefix}/${name}`
+	]);
+
 const ZIPS = {
 	'acerola-brand.zip': async () => ({
-		...(await collect([
-			[brand, 'acerola-brand'],
-			[skills, 'acerola-brand/skills']
-		])),
+		...(await collect([...brandFiles('acerola-brand'), [skills, 'acerola-brand/skills']])),
 		...(await skillExtras('acerola-brand/skills'))
 	}),
 	'acerola-template.zip': () => template('acerola-template'),
@@ -193,17 +198,8 @@ const ZIPS = {
 		...(await collect([[skills, '']])),
 		...(await skillExtras(''))
 	}),
-	'acerola-logos.zip': () =>
-		collect([
-			[join(brand, 'logo'), 'acerola-logos/logo'],
-			[join(brand, 'mascot'), 'acerola-logos/mascot'],
-			[join(brand, 'apps', 'crew', 'logo'), 'acerola-logos/crew']
-		]),
-	'acerola-icons.zip': () =>
-		collect([
-			[join(brand, 'icons'), 'acerola-icons'],
-			[join(brand, 'apps'), 'acerola-icons/apps']
-		]),
+	'acerola-logos.zip': () => collect([[join(brand, 'logos'), 'acerola-logos']]),
+	'acerola-icons.zip': () => collect([[join(brand, 'icons'), 'acerola-icons']]),
 	'acerola-banners.zip': () => collect([[join(brand, 'banners'), 'acerola-banners']]),
 	'acerola-fonts.zip': () => collect([[join(brand, 'fonts'), 'acerola-fonts']]),
 	'acerola-css.zip': () =>

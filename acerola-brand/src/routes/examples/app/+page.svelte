@@ -9,8 +9,8 @@
 
 	type Screen = 'list' | 'activity' | 'settings';
 
-	const mascot = fileUrl('/brand/mascot/acerola-mascot.svg');
-	const icon = fileUrl('/brand/logo/acerola-logo-foreground.svg');
+	const mascot = fileUrl('/logos/mascot/default/svg/foreground.svg');
+	const icon = fileUrl('/logos/acerola/default/svg/foreground.svg');
 
 	const covers = $derived([
 		{
