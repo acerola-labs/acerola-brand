@@ -57,7 +57,7 @@
 			class="flex items-center gap-2.5"
 			aria-label={m['nav.home']()}
 		>
-			<img src={fileUrl('/brand/logo/acerola-logo-foreground.svg')} alt="" class="size-9" />
+			<img src={fileUrl('/logos/acerola/default/svg/foreground.svg')} alt="" class="size-9" />
 			<span class="text-xl font-black tracking-tight">Acerola</span>
 		</a>
 

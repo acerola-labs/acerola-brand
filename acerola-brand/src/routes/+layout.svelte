@@ -9,7 +9,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { deLocalizeHref, getLocale, localizeHref, locales } from '#lib/paraglide/runtime.js';
 	import { fileUrl } from '#lib/utils/url.util.ts';
-	import tokens from '../../static/brand/tokens.json';
+	import tokens from '../../static/tokens.json';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -19,19 +19,19 @@
 	/** The same page in every locale, for hreflang; the path with no prefix follows the cookie. */
 	const path = $derived(deLocalizeHref(page.url.pathname));
 
-	/** Print of the brand book for link previews (brand/apps/brand/ on the CDN). */
-	const SHARE_IMAGE = `${__ASSETS_URL__ || __SITE_URL__}/brand/apps/brand/share-1200x630.png`;
+	/** Print of the brand book for link previews (banners/brand/ on the CDN). */
+	const SHARE_IMAGE = `${__ASSETS_URL__ || __SITE_URL__}/banners/brand/share/1200x630.png`;
 
 	let main = $state<HTMLElement>();
 	usePageTransition(() => main);
 </script>
 
 <svelte:head>
-	<link rel="stylesheet" href={fileUrl('/brand/css/fonts.css')} />
-	<!-- Favicon: the foreground SVG only. acerola-logo.svg (with a plate) is an image, never an icon. -->
+	<link rel="stylesheet" href={fileUrl('/css/fonts.css')} />
+	<!-- Favicon: the foreground SVG only. plate.svg (with a background) is an image, never an icon. -->
 	<link
 		rel="icon"
-		href={fileUrl('/brand/logo/acerola-logo-foreground.svg')}
+		href={fileUrl('/logos/acerola/default/svg/foreground.svg')}
 		type="image/svg+xml"
 	/>
 	<meta name="description" content={m['site.description']()} />
@@ -75,7 +75,7 @@
 		>
 			<span class="flex items-center gap-2">
 				<img
-					src={fileUrl('/brand/logo/acerola-logo-foreground.svg')}
+					src={fileUrl('/logos/acerola/default/svg/foreground.svg')}
 					alt=""
 					class="size-6"
 				/>

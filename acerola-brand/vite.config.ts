@@ -9,7 +9,7 @@ const LOCALES = paraglide.urlPatterns[0].localized.map(([locale]) => locale);
 
 /**
  * Where the brand files (zips, svgs, fonts, css) live when they are not shipped with the site.
- * Empty: the site points to its own copy in static/brand with a relative path and works on any
+ * Empty: the site points to its own copy in static/ with a relative path and works on any
  * URL. On GitHub Pages the workflow passes ASSETS_URL=https://<R2 bucket>, and the page's
  * download and CDN links point there.
  */
@@ -25,7 +25,7 @@ export default defineConfig({
 		// The logo is drawn part by part (AcerolaSplash), so it is imported from its .svg file with
 		// ?component, never written in the code (acerola-design). No SVGO: the animation needs the
 		// file's groups and ids as they are.
-		svg({ includePaths: ['./static/brand/logo/'], svgoOptions: false }),
+		svg({ includePaths: ['./static/logos/acerola/default/svg/'], svgoOptions: false }),
 		sveltekit({
 			compilerOptions: {
 				// Runes across the project, except in libraries. Can go away with Svelte 6.

@@ -12,7 +12,7 @@ type Message = () => string;
 
 export type Example = { id: string; title: Message; note: Message; html: string };
 
-export const BRAND_DIR = '%BRAND%';
+export const MASCOT_URL = '%MASCOT%';
 
 /**
  * Lucide in plain HTML: <i data-lucide="name"> becomes the icon when lucide's createIcons() runs
@@ -163,7 +163,7 @@ export const EXAMPLES: Example[] = [
 		note: m['examples.items.toasts.note'],
 		html: `<div class="ac-stack">
   <div class="ac-toast ac-toast--success" role="status">
-    <img class="ac-avatar" src="${BRAND_DIR}/mascot/acerola-mascot.svg" alt="" />
+    <img class="ac-avatar" src="${MASCOT_URL}" alt="" />
     <div><div class="ac-toast__title">+1 episódio marcado</div><div class="ac-toast__text">Título de exemplo · Ep 6 de 12</div></div>
   </div>
   <div class="ac-toast ac-toast--danger" role="alert">
@@ -176,7 +176,7 @@ export const EXAMPLES: Example[] = [
 		title: m['examples.items.empty.title'],
 		note: m['examples.items.empty.note'],
 		html: `<div class="ac-empty">
-  <img class="ac-empty__art" src="${BRAND_DIR}/mascot/acerola-mascot.svg" alt="" />
+  <img class="ac-empty__art" src="${MASCOT_URL}" alt="" />
   <p class="ac-empty__title">Nada planejado ainda</p>
   <p class="ac-empty__text">Busque um título e guarde para depois.</p>
   <button type="button" class="ac-btn ac-btn--primary ac-empty__action">Buscar títulos</button>

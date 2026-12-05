@@ -1,9 +1,9 @@
 @import 'tailwindcss';
-/* The site uses the same files it ships: change the brand in static/brand and the site follows.
+/* The site uses the same files it ships: change the brand in static/ and the site follows.
  * Fonts come in through a <link> (fonts.css) in +layout.svelte: served as a static file with a
  * relative path instead of going through Vite. */
-@import '../../static/brand/css/theme.css';
-@import '../../static/brand/css/components.css';
+@import '../../static/css/theme.css';
+@import '../../static/css/components.css';
 
 @layer base {
 	html {

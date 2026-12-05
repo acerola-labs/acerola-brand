@@ -3,15 +3,16 @@
 	import { onMount } from 'svelte';
 	import AcerolaCode from '#lib/components/acerola-code/acerola-code.svelte';
 	import AcerolaSection from '#lib/components/acerola-section/acerola-section.svelte';
-	import { BRAND_DIR, EXAMPLES } from '#lib/data/examples.ts';
+	import { EXAMPLES, MASCOT_URL } from '#lib/data/examples.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { absoluteFileUrl, fileUrl } from '#lib/utils/url.util.ts';
 
 	/** The rendered example uses the relative path; the code shows this server's full address. */
-	const renderBase = fileUrl('/brand');
-	let codeBase = $state('/brand');
+	const MASCOT = '/logos/mascot/default/svg/foreground.svg';
+	const renderMascot = fileUrl(MASCOT);
+	let codeMascot = $state(MASCOT);
 	onMount(() => {
-		codeBase = absoluteFileUrl('/brand');
+		codeMascot = absoluteFileUrl(MASCOT);
 		// The examples are plain HTML: Lucide turns each <i data-lucide> into its icon, as it would
 		// on any page that copies them.
 		createIcons({ icons: { ArrowRight, BookOpen, Check, Code, Download } });
@@ -43,10 +44,10 @@
 					</header>
 					<div class="rounded-card bg-background p-5">
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own HTML (data/examples.ts), no user input. -->
-						{@html example.html.replaceAll(BRAND_DIR, renderBase)}
+						{@html example.html.replaceAll(MASCOT_URL, renderMascot)}
 					</div>
 				</div>
-				<AcerolaCode data={{ code: example.html.replaceAll(BRAND_DIR, codeBase) }} />
+				<AcerolaCode data={{ code: example.html.replaceAll(MASCOT_URL, codeMascot) }} />
 			</article>
 		{/each}
 	</div>

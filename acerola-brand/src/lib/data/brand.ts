@@ -127,113 +127,104 @@ export type Piece = { title: Message; file: `/${string}`; use: Message };
 export const PIECES: Piece[] = [
 	{
 		title: m['pieces.icon.title'],
-		file: '/brand/logo/acerola-logo-foreground.svg',
+		file: '/logos/acerola/default/svg/foreground.svg',
 		use: m['pieces.icon.use']
 	},
 	{
 		title: m['pieces.mascot.title'],
-		file: '/brand/mascot/acerola-mascot.svg',
+		file: '/logos/mascot/default/svg/foreground.svg',
 		use: m['pieces.mascot.use']
 	},
 	{
 		title: m['pieces.plate.title'],
-		file: '/brand/logo/acerola-logo.svg',
+		file: '/logos/acerola/default/svg/plate.svg',
 		use: m['pieces.plate.use']
 	},
 	{
 		title: m['pieces.mono.title'],
-		file: '/brand/logo/acerola-logo-monochrome.svg',
+		file: '/logos/acerola/default/svg/mono.svg',
 		use: m['pieces.mono.use']
 	}
 ];
 
-/** Pixel-art variant of the icon for Acerola Crew, in /brand/apps/crew/logo/. */
+/** Pixel-art style of the icon and the mascot, in /logos/<subject>/pixel/svg/. */
 export const VARIANTS: Piece[] = [
 	{
 		title: m['variants.crew.icon.title'],
-		file: '/brand/apps/crew/logo/acerola-crew-logo-foreground.svg',
+		file: '/logos/acerola/pixel/svg/foreground.svg',
 		use: m['variants.crew.icon.use']
 	},
 	{
 		title: m['variants.crew.plate.title'],
-		file: '/brand/apps/crew/logo/acerola-crew-logo.svg',
+		file: '/logos/acerola/pixel/svg/plate.svg',
 		use: m['variants.crew.plate.use']
 	},
 	{
 		title: m['variants.crew.mono.title'],
-		file: '/brand/apps/crew/logo/acerola-crew-logo-monochrome.svg',
+		file: '/logos/acerola/pixel/svg/mono.svg',
 		use: m['variants.crew.mono.use']
 	},
 	{
 		title: m['variants.crew.mascot.title'],
-		file: '/brand/apps/crew/mascot/acerola-crew-mascot.svg',
+		file: '/logos/mascot/pixel/svg/foreground.svg',
 		use: m['variants.crew.mascot.use']
 	},
 	{
 		title: m['variants.crew.mascotIcon.title'],
-		file: '/brand/apps/crew/mascot/acerola-crew-mascot-icon.svg',
+		file: '/logos/mascot/pixel/svg/icon.svg',
 		use: m['variants.crew.mascotIcon.use']
 	},
 	{
 		title: m['variants.crew.mascotMono.title'],
-		file: '/brand/apps/crew/mascot/acerola-crew-mascot-monochrome.svg',
+		file: '/logos/mascot/pixel/svg/mono.svg',
 		use: m['variants.crew.mascotMono.use']
 	}
 ];
 
 /** Folders inside each icon pack, one per platform, in the order the page lists them. */
-const ICON_PLATFORMS = [
-	'android',
-	'androidtv',
-	'ios',
-	'macos',
-	'tvos',
-	'watchos',
-	'web',
-	'play-store'
-] as const;
+const ICON_PLATFORMS = ['android', 'androidtv', 'ios', 'macos', 'tvos', 'watchos', 'web'] as const;
 
 export const ICON_PACKS = [
 	{
 		title: m['packs.icon'],
-		base: '/brand/icons/logo',
-		preview: '/brand/icons/logo/web/icon-512.png',
+		base: '/icons/acerola/default',
+		preview: '/icons/acerola/default/web/icon-512.png',
 		platforms: ICON_PLATFORMS
 	},
 	{
 		title: m['packs.mascot'],
-		base: '/brand/icons/mascot',
-		preview: '/brand/icons/mascot/web/icon-512.png',
+		base: '/icons/mascot/default',
+		preview: '/icons/mascot/default/web/icon-512.png',
 		platforms: ICON_PLATFORMS
 	},
 	{
 		title: m['packs.crew'],
-		base: '/brand/apps/crew/icons',
-		preview: '/brand/apps/crew/icons/web/icon-512.png',
-		platforms: ICON_PLATFORMS.filter((platform) => platform !== 'play-store')
+		base: '/icons/acerola/pixel',
+		preview: '/icons/acerola/pixel/web/icon-512.png',
+		platforms: ICON_PLATFORMS
 	},
 	{
 		title: m['packs.crewMascot'],
-		base: '/brand/apps/crew/mascot/icons',
-		preview: '/brand/apps/crew/mascot/icons/web/icon-512.png',
-		platforms: ICON_PLATFORMS.filter((platform) => platform !== 'play-store')
+		base: '/icons/mascot/pixel',
+		preview: '/icons/mascot/pixel/web/icon-512.png',
+		platforms: ICON_PLATFORMS
 	}
 ] as const;
 
-/** Cover for each social network, in /brand/banners/<network>-<width>x<height>.png. */
+/** Cover for each social network, in /banners/acerola/<network>/<width>x<height>.png. */
 export const BANNERS = [
-	{ network: 'GitHub', file: '/brand/banners/github-2560x1280.png', size: '2560×1280' },
-	{ network: 'X', file: '/brand/banners/x-3000x1000.png', size: '3000×1000' },
-	{ network: 'LinkedIn', file: '/brand/banners/linkedin-3168x792.png', size: '3168×792' },
-	{ network: 'Facebook', file: '/brand/banners/facebook-1702x630.png', size: '1702×630' },
-	{ network: 'YouTube', file: '/brand/banners/youtube-5120x2880.png', size: '5120×2880' },
-	{ network: 'Instagram', file: '/brand/banners/instagram-2160x2160.png', size: '2160×2160' }
+	{ network: 'GitHub', file: '/banners/acerola/github/2560x1280.png', size: '2560×1280' },
+	{ network: 'X', file: '/banners/acerola/x/3000x1000.png', size: '3000×1000' },
+	{ network: 'LinkedIn', file: '/banners/acerola/linkedin/3168x792.png', size: '3168×792' },
+	{ network: 'Facebook', file: '/banners/acerola/facebook/1702x630.png', size: '1702×630' },
+	{ network: 'YouTube', file: '/banners/acerola/youtube/5120x2880.png', size: '5120×2880' },
+	{ network: 'Instagram', file: '/banners/acerola/instagram/2160x2160.png', size: '2160×2160' }
 ] as const;
 
-/** Each app's own Play Store art (the icons are the brand's), in /brand/apps/<app>/. */
+/** Each app's own Play Store art (the icons are the brand's), in /banners/<app>/playstore/<subject>/1024x500.png. */
 export const APP_ART = [
-	{ app: 'Acerola Sync', base: '/brand/apps/sync' },
-	{ app: 'Acerola Reader', base: '/brand/apps/reader' }
+	{ app: 'Acerola Sync', id: 'sync' },
+	{ app: 'Acerola Reader', id: 'reader' }
 ] as const;
 
 export type Download = { file: string; title: Message; text: Message };
