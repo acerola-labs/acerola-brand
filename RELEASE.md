@@ -1,5 +1,13 @@
 # Versões
 
+## 0.14.0 · 5 dez 2026
+
+- **Acerola Crew:** a logo da acerola em pixel art (só quadrados, sem traço, curva ou degradê), com o
+  SVG de primeiro plano, com fundo e monocromático, e os ícones de app para Android, Android TV, iOS,
+  macOS, tvOS, watchOS e web, em `brand/apps/crew/`.
+- **Variantes de app no brand book:** a página de marca ganha a seção "Variantes de app" e o pacote
+  "Ícone pixel (Crew)", e o `acerola-logos.zip` leva a pasta `crew`.
+
 ## 0.13.0 · 29 nov 2026
 
 - **Artes dos apps com os prints de verdade:** os banners, as prévias e as imagens de
