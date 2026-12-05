@@ -16,6 +16,10 @@ export const FILES = [
 	{ path: '/brand/logo/acerola-logo-foreground.svg', title: m['pieces.icon.title'] },
 	{ path: '/brand/mascot/acerola-mascot.svg', title: m['pieces.mascot.title'] },
 	{ path: '/brand/icons/logo/web/icon-512.png', title: m['home.icons.eyebrow'] },
+	{
+		path: '/brand/apps/crew/logo/acerola-crew-logo-foreground.svg',
+		title: m['variants.crew.icon.title']
+	},
 	{ path: '/brand/banners/github-2560x1280.png', title: m['home.banners.eyebrow'] },
 	{ path: '/downloads/acerola-brand.zip', title: m['downloads.brand.title'] },
 	{ path: '/downloads/acerola-template.zip', title: m['downloads.template.title'] }

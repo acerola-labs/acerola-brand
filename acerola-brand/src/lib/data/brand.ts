@@ -147,6 +147,25 @@ export const PIECES: Piece[] = [
 	}
 ];
 
+/** Pixel-art variant of the icon for Acerola Crew, in /brand/apps/crew/logo/. */
+export const VARIANTS: Piece[] = [
+	{
+		title: m['variants.crew.icon.title'],
+		file: '/brand/apps/crew/logo/acerola-crew-logo-foreground.svg',
+		use: m['variants.crew.icon.use']
+	},
+	{
+		title: m['variants.crew.plate.title'],
+		file: '/brand/apps/crew/logo/acerola-crew-logo.svg',
+		use: m['variants.crew.plate.use']
+	},
+	{
+		title: m['variants.crew.mono.title'],
+		file: '/brand/apps/crew/logo/acerola-crew-logo-monochrome.svg',
+		use: m['variants.crew.mono.use']
+	}
+];
+
 /** Folders inside each icon pack, one per platform, in the order the page lists them. */
 const ICON_PLATFORMS = [
 	'android',
@@ -171,6 +190,12 @@ export const ICON_PACKS = [
 		base: '/brand/icons/mascot',
 		preview: '/brand/icons/mascot/web/icon-512.png',
 		platforms: ICON_PLATFORMS
+	},
+	{
+		title: m['packs.crew'],
+		base: '/brand/apps/crew/icons',
+		preview: '/brand/apps/crew/icons/web/icon-512.png',
+		platforms: ICON_PLATFORMS.filter((platform) => platform !== 'play-store')
 	}
 ] as const;
 

@@ -14,7 +14,8 @@
 		ICON_PACKS,
 		PIECES,
 		RADII,
-		TOKEN_GROUPS
+		TOKEN_GROUPS,
+		VARIANTS
 	} from '#lib/data/brand.ts';
 	import manifest from '#lib/generated/downloads.json';
 	import { useCopy } from '#lib/hooks/use-copy/use-copy.svelte.ts';
@@ -129,6 +130,28 @@
 						src={fileUrl(piece.file)}
 						alt={piece.title()}
 						class="max-h-full max-w-full"
+					/>
+				</div>
+				<figcaption class="grid gap-1 p-4">
+					<span class="font-black tracking-tight">{piece.title()}</span>
+					<span class="text-sm text-muted-foreground">{piece.use()}</span>
+					<a class="ac-link mt-1 text-xs" href={fileUrl(piece.file)} download
+						>{piece.file.split('/').pop()}</a
+					>
+				</figcaption>
+			</figure>
+		{/each}
+	</div>
+	<h3 class="ac-section-title mt-10 mb-2">{m['home.brand.variants.title']()}</h3>
+	<p class="mt-0 mb-4 text-pretty text-muted-foreground">{m['home.brand.variants.lead']()}</p>
+	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		{#each VARIANTS as piece (piece.file)}
+			<figure class="m-0 overflow-hidden rounded-card bg-card shadow-lift">
+				<div class="grid aspect-square place-items-center bg-checker p-6">
+					<img
+						src={fileUrl(piece.file)}
+						alt={piece.title()}
+						class="max-h-full max-w-full [image-rendering:pixelated]"
 					/>
 				</div>
 				<figcaption class="grid gap-1 p-4">
