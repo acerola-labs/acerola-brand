@@ -73,7 +73,11 @@
 		"brand": {
 			"eyebrow": "Marca",
 			"title": "Ícone e mascote",
-			"lead": "A acerola é o ícone: app, favicon, aba e notificação. A mascote é a personalidade: boas-vindas, estado vazio, perfil e avisos. Use os arquivos como estão."
+			"lead": "A acerola é o ícone: app, favicon, aba e notificação. A mascote é a personalidade: boas-vindas, estado vazio, perfil e avisos. Use os arquivos como estão.",
+			"variants": {
+				"title": "Variantes de app",
+				"lead": "Um app pode ter a sua versão do ícone, desde que parta da acerola. O Acerola Crew usa a acerola em pixel art, feita só de quadrados: sem traço, sem curva e sem degradê."
+			}
 		},
 		"type": {
 			"eyebrow": "Tipografia",
@@ -258,9 +262,26 @@
 		},
 		"alt": "Mascote da Acerola"
 	},
+	"variants": {
+		"crew": {
+			"icon": {
+				"title": "Crew: ícone pixel",
+				"use": "O ícone de app do Acerola Crew: favicon, aba e notificação."
+			},
+			"plate": {
+				"title": "Crew: ícone pixel com fundo",
+				"use": "Só como imagem (README, post, capa). Para ícone de app, o foreground."
+			},
+			"mono": {
+				"title": "Crew: ícone pixel monocromático",
+				"use": "Ícone temático do Android 13+ e usos de uma cor."
+			}
+		}
+	},
 	"packs": {
 		"icon": "Ícone (acerola)",
-		"mascot": "Mascote"
+		"mascot": "Mascote",
+		"crew": "Ícone pixel (Crew)"
 	},
 	"downloads": {
 		"brand": {
