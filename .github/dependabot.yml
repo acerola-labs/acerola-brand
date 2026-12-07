@@ -18,6 +18,17 @@ updates:
         patterns:
           - '*'
 
+  - package-ecosystem: 'docker'
+    directory: '/acerola-brand/.config/docker'
+    target-branch: 'develop'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: '[chore](deps)'
+    labels:
+      - 'dependencies'
+      - 'site'
+
   - package-ecosystem: 'github-actions'
     directory: '/'
     target-branch: 'develop'
