@@ -9,7 +9,11 @@ services:
       args:
         ASSETS_URL: ${ASSETS_URL:-}
         SITE_URL: ${SITE_URL:-http://localhost:8080}
-    image: acerola-brand:latest
+    image: acerola-brand:local
     ports:
-      - '8080:3000'
+      - '127.0.0.1:8080:3000'
+    # Same as in the cluster: read-only filesystem, Caddy's state in /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
