@@ -13,7 +13,7 @@ O ponto de partida de todo projeto Acerola (reader, sync, ticket, mangadex…):
 
 O próprio repositório segue o padrão que ele entrega.
 
-- **Site**: https://brand.acerola.app (servidor hetzner, pelo Komodo)
+- **Site**: https://brand.acerola.app (imagem `ghcr.io/acerola-labs/acerola-brand`, no k3s do hetzner)
 - **Arquivos**: https://cdn.acerola.app (R2: `/logos`, `/icons`, `/banners`, `/prints`, `/css`, `/fonts`, `/tokens.json` e `/downloads/*.zip`)
 
 ## Galeria
@@ -84,7 +84,6 @@ acerola-brand/
 │   ├── design/               check-design.mjs
 │   └── i18n/                 check-i18n.mjs
 ├── .claude/                  settings.json (hooks) · skills/acerola-{design,project,git}
-├── .komodo/                  deploy do site no hetzner pelo Komodo
 ├── .github/                  site-{tests,release}.yml · templates de issue e PR · CODEOWNERS · dependabot
 ├── acerola.config.json       commit.scopes, design (pastas) e i18n (mensagens)
 └── CLAUDE.md · CONTRIBUTING.md · LICENSE · .gitmessage · .editorconfig · lefthook.yml
@@ -116,14 +115,17 @@ idioma do cookie `acerola-locale`, que vale para todo site em `acerola.app` (o t
 
 ## Publicação
 
-A `main` só recebe o merge da release (skill `acerola-git`), e é esse merge que publica. A tag
-`vX.Y.Z`, com a mensagem da versão, cria a release do GitHub. Push na `develop` nunca publica.
+A `main` só recebe o merge da release (skill `acerola-git`), e a tag `vX.Y.Z` nesse merge, com a
+mensagem da versão, é que publica: a release do GitHub, os arquivos e a imagem. Push na `develop` nunca
+publica.
 
-- **Site:** o push na `main` dispara o webhook da Procedure `hetzner_acerola-brand` no Komodo
-  ([`.komodo/`](.komodo/)): Pull, Build da imagem `acerola-brand/.config/docker/dockerfile` no
-  próprio hetzner (contexto: a raiz do repositório, porque o `kit.mjs` empacota arquivos de fora do
-  app) e Deploy no Swarm. O `route.sh` publica o `acerola-brand.caddy` (`brand.acerola.app`) no Caddy
-  do servidor.
+- **Site:** a mesma tag, depois das verificações, gera a imagem
+  `ghcr.io/acerola-labs/acerola-brand:X.Y.Z` (amd64 e arm64) pelo
+  [`acerola-brand/.config/docker/dockerfile`](acerola-brand/.config/docker/dockerfile), com contexto na
+  raiz do repositório, porque o `kit.mjs` empacota arquivos de fora do app. O deploy é do
+  [`acerola-gitops`](https://github.com/acerola-labs/acerola-gitops): o Argo CD vê a tag nova e atualiza
+  o `brand.acerola.app` no k3s. Para rodar a imagem local:
+  `docker compose -f acerola-brand/.config/docker/compose.yml up --build`.
 - **Arquivos da marca e release** ([`site-release.yml`](.github/workflows/site-release.yml)), pela
   tag: lint, check, design, i18n, build, envio de `brand/` e `downloads/` para o R2 e a release do
   GitHub com as notas do `RELEASE.md`. Secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
@@ -131,9 +133,6 @@ A `main` só recebe o merge da release (skill `acerola-git`), e é esse merge qu
   `SITE_URL`. No bucket, CORS liberado para `GET`, porque os apps carregam fontes e CSS de lá.
 - **Testes** ([`site-tests.yml`](.github/workflows/site-tests.yml)): em todo PR e push na
   `develop` e na `main`.
-
-No GitHub, dois webhooks para o Komodo (JSON, `push`, segredo de webhook do Komodo): o da Sync
-`acerola-brand`, que aplica o `.komodo/komodo.toml`, e o da Procedure `hetzner_acerola-brand`.
 
 ## Usar nos apps
 
