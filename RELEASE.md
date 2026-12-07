@@ -1,5 +1,14 @@
 # Versões
 
+## 0.16.0 · 7 dez 2026
+
+- **Imagem no GHCR:** cada versão do brand book sai como `ghcr.io/acerola-labs/acerola-brand:X.Y.Z`
+  (amd64 e arm64), publicada pela tag de release. O site passa a rodar no k3s do hetzner pelo Argo CD
+  (`acerola-labs/acerola-gitops`), e o deploy pelo Komodo sai.
+- **Imagem mais segura e reproduzível:** bases fixadas por digest (Node 24 e Caddy 2.11.9), o Caddy roda sem
+  root e o sistema de arquivos fica só leitura.
+- **Padrão:** a skill `acerola-git` descreve o deploy por imagem no GHCR no lugar do Komodo.
+
 ## 0.15.0 · 5 dez 2026
 
 - **CDN em árvore por assunto, estilo e formato:** sai o prefixo `brand/` e a pasta `apps/`. Cada coisa tem
