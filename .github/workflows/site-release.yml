@@ -1,7 +1,8 @@
 # Checks the brand book, publishes the brand files to R2 (cdn.acerola.app) and creates the GitHub
 # release. Runs ONLY on a version tag (vX.Y.Z, acerola-git skill) made on main by the release flow;
-# a pre-release tag (v1.2.0-rc.1) does not match and publishes nothing. The site itself goes out
-# through site-deploy.yml (Komodo), from the same tag.
+# a pre-release tag (v1.2.0-rc.1) does not match and publishes nothing. The site itself goes out as
+# the image ghcr.io/acerola-labs/acerola-brand:X.Y.Z, built by the image jobs below after the checks
+# pass; the cluster (acerola-labs/acerola-gitops, Argo CD) picks the new tag up.
 #
 # The job refuses a tag that is not on main or that differs from acerola-brand/package.json.
 #
@@ -19,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 concurrency:
   group: site-release-${{ github.ref }}
@@ -56,7 +58,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: acerola-brand/package-lock.json
 
@@ -109,3 +111,66 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" --verify-tag --title "Versão $version" --notes-file "$RUNNER_TEMP/notes.md"
           fi
+
+  # The site image, one per architecture on its native runner, then one manifest with both under
+  # X.Y.Z. Only GitHub's own actions, so the build and the push are plain docker.
+  image:
+    name: Build the ${{ matrix.arch }} image
+    needs: release
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      IMAGE: ghcr.io/acerola-labs/acerola-brand
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Log in to GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      # Context: the repository root (scripts/kit.mjs zips files from outside the app).
+      - name: Build and push
+        env:
+          ARCH: ${{ matrix.arch }}
+          ASSETS_URL: ${{ vars.ASSETS_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Layer cache in GHCR itself (tag buildcache-<arch>): the next release only rebuilds what
+          # changed. The docker-container driver is the one that exports cache to a registry.
+          docker buildx create --use --driver docker-container >/dev/null
+          docker buildx build --pull --push --provenance=false --sbom=false -f acerola-brand/.config/docker/dockerfile \
+            --build-arg "ASSETS_URL=$ASSETS_URL" \
+            --build-arg "SITE_URL=$SITE_URL" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$version" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --cache-from "type=registry,ref=$IMAGE:buildcache-$ARCH" \
+            --cache-to "type=registry,ref=$IMAGE:buildcache-$ARCH,mode=max,image-manifest=true,oci-mediatypes=true" \
+            -t "$IMAGE:$version-$ARCH" \
+            .
+
+  manifest:
+    name: Publish the image manifest
+    needs: image
+    runs-on: ubuntu-24.04
+    env:
+      IMAGE: ghcr.io/acerola-labs/acerola-brand
+    steps:
+      - name: Log in to GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Join amd64 and arm64 under X.Y.Z
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          docker buildx imagetools create -t "$IMAGE:$version" "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"
+          docker buildx imagetools inspect "$IMAGE:$version"
