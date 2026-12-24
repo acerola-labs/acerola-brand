@@ -5,7 +5,7 @@ estão nas skills em `.claude/skills/` e no brand book (página **Padrão**).
 
 ## Preparar a máquina
 
-1. Node 26 ou mais novo e [lefthook](https://github.com/evilmartians/lefthook)
+1. Node 22.18 ou mais novo e [lefthook](https://github.com/evilmartians/lefthook)
    (`scoop install lefthook`, `winget install evilmartians.lefthook` ou `npm i -g lefthook`).
 2. Na raiz: `node scripts/git/setup-git.mjs`. Grava o Git-Flow, o template de commit e instala os hooks.
 3. No site: `cd acerola-brand && npm install && npm run dev`.
