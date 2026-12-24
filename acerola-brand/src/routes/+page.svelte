@@ -105,11 +105,13 @@
 		<a
 			class="ac-btn ac-btn--primary ac-btn--lg"
 			href={fileUrl('/downloads/acerola-brand.zip')}
-			download>{m['hero.kit']()}</a
+			download
 		>
-		<a class="ac-btn ac-btn--lg" href={localizeHref(resolve('/examples'))}
-			>{m['hero.components']()}</a
-		>
+			{m['hero.kit']()}
+		</a>
+		<a class="ac-btn ac-btn--lg" href={localizeHref(resolve('/examples'))}>
+			{m['hero.components']()}
+		</a>
 	</div>
 </AcerolaHero>
 
@@ -135,9 +137,9 @@
 				<figcaption class="grid gap-1 p-4">
 					<span class="font-black tracking-tight">{piece.title()}</span>
 					<span class="text-sm text-muted-foreground">{piece.use()}</span>
-					<a class="ac-link mt-1 text-xs" href={fileUrl(piece.file)} download
-						>{piece.file.split('/').pop()}</a
-					>
+					<a class="ac-link mt-1 text-xs" href={fileUrl(piece.file)} download>
+						{piece.file.split('/').pop()}
+					</a>
 				</figcaption>
 			</figure>
 		{/each}
@@ -157,9 +159,9 @@
 				<figcaption class="grid gap-1 p-4">
 					<span class="font-black tracking-tight">{piece.title()}</span>
 					<span class="text-sm text-muted-foreground">{piece.use()}</span>
-					<a class="ac-link mt-1 text-xs" href={fileUrl(piece.file)} download
-						>{piece.file.split('/').pop()}</a
-					>
+					<a class="ac-link mt-1 text-xs" href={fileUrl(piece.file)} download>
+						{piece.file.split('/').pop()}
+					</a>
 				</figcaption>
 			</figure>
 		{/each}
@@ -199,10 +201,10 @@
 		<p class="ac-label text-muted-foreground">{m['home.type.practice']()}</p>
 		<div class="grid gap-1">
 			<span class="ac-eyebrow">{m['home.type.greeting']()}</span>
-			<span class="ac-title"
-				>{m['home.type.anime']()}
-				<span class="ac-title__dim">{m['home.type.manga']()}</span></span
-			>
+			<span class="ac-title">
+				{m['home.type.anime']()}
+				<span class="ac-title__dim">{m['home.type.manga']()}</span>
+			</span>
 		</div>
 		<p class="ac-section-title">{m['home.type.section']()}</p>
 		<p class="m-0 max-w-2xl text-muted-foreground">{m['home.type.body']()}</p>
@@ -263,9 +265,9 @@
 			<div class="grid gap-3">
 				<div class="h-28 bg-surface" style:border-radius="var(--{radius.token})"></div>
 				<div class="grid">
-					<span class="text-sm font-black tracking-tight"
-						>{typeof radius.value === 'string' ? radius.value : radius.value()}</span
-					>
+					<span class="text-sm font-black tracking-tight">
+						{typeof radius.value === 'string' ? radius.value : radius.value()}
+					</span>
 					<code class="text-xs text-muted-foreground">--{radius.token}</code>
 					<span class="text-xs text-muted-foreground">{radius.use()}</span>
 				</div>
@@ -294,20 +296,20 @@
 	<div class="grid gap-4 lg:grid-cols-2">
 		<div class="ac-card grid gap-5">
 			<div class="ac-chip-tabs" role="tablist" aria-label={m['demo.status']()}>
-				<button type="button" class="ac-chip" role="tab" aria-selected="true"
-					>{m['demo.watching']()} <span class="ac-chip__count">5</span></button
-				>
-				<button type="button" class="ac-chip" role="tab" aria-selected="false"
-					>{m['demo.completed']()} <span class="ac-chip__count">12</span></button
-				>
-				<button type="button" class="ac-chip" role="tab" aria-selected="false"
-					>{m['demo.planned']()} <span class="ac-chip__count">3</span></button
-				>
+				<button type="button" class="ac-chip" role="tab" aria-selected="true">
+					{m['demo.watching']()} <span class="ac-chip__count">5</span>
+				</button>
+				<button type="button" class="ac-chip" role="tab" aria-selected="false">
+					{m['demo.completed']()} <span class="ac-chip__count">12</span>
+				</button>
+				<button type="button" class="ac-chip" role="tab" aria-selected="false">
+					{m['demo.planned']()} <span class="ac-chip__count">3</span>
+				</button>
 			</div>
 			<div class="ac-row">
-				<span class="ac-badge ac-badge--success"
-					><span class="ac-dot"></span>{m['demo.synced']()}</span
-				>
+				<span class="ac-badge ac-badge--success">
+					<span class="ac-dot"></span>{m['demo.synced']()}
+				</span>
 				<span class="ac-badge ac-badge--warning">{m['demo.pending']()}</span>
 				<span class="ac-badge ac-badge--info">{m['demo.episode']()}</span>
 				<span class="ac-badge ac-badge--danger">{m['demo.failed']()}</span>
@@ -321,30 +323,36 @@
 			<div class="ac-grid">
 				<div class="ac-stat ac-stat--primary">
 					<span class="ac-label">{m['demo.stats.watching']()}</span><span
-						class="ac-stat__value">5</span
+						class="ac-stat__value"
 					>
+						5
+					</span>
 				</div>
 				<div class="ac-stat ac-stat--success">
 					<span class="ac-label">{m['demo.stats.completed']()}</span><span
-						class="ac-stat__value">12</span
+						class="ac-stat__value"
 					>
+						12
+					</span>
 				</div>
 				<div class="ac-stat">
 					<span class="ac-label">{m['demo.stats.planned']()}</span><span
-						class="ac-stat__value">3</span
+						class="ac-stat__value"
 					>
+						3
+					</span>
 				</div>
 			</div>
 			<div class="ac-row">
-				<a class="ac-btn ac-btn--contrast" href={localizeHref(resolve('/examples'))}
-					>{m['home.components.all']()}</a
-				>
-				<a class="ac-btn" href={localizeHref(resolve('/examples/app'))}
-					>{m['home.components.screens']()}</a
-				>
-				<a class="ac-btn" href={localizeHref(resolve('/examples/site'))}
-					>{m['home.components.site']()}</a
-				>
+				<a class="ac-btn ac-btn--contrast" href={localizeHref(resolve('/examples'))}>
+					{m['home.components.all']()}
+				</a>
+				<a class="ac-btn" href={localizeHref(resolve('/examples/app'))}>
+					{m['home.components.screens']()}
+				</a>
+				<a class="ac-btn" href={localizeHref(resolve('/examples/site'))}>
+					{m['home.components.site']()}
+				</a>
 			</div>
 		</div>
 	</div>
@@ -423,9 +431,9 @@
 				/>
 				<figcaption class="flex items-center justify-between gap-3 p-4">
 					<span class="font-black tracking-tight">{banner.network}</span>
-					<a class="ac-link text-xs tabular-nums" href={fileUrl(banner.file)} download
-						>{banner.size}</a
-					>
+					<a class="ac-link text-xs tabular-nums" href={fileUrl(banner.file)} download>
+						{banner.size}
+					</a>
 				</figcaption>
 			</figure>
 		{/each}

@@ -39,11 +39,13 @@
 		<a
 			class="ac-btn ac-btn--primary ac-btn--lg"
 			href={fileUrl('/downloads/acerola-template.zip')}
-			download>{m['standard.download']()}</a
+			download
 		>
-		{#if kit}<span class="text-sm text-muted-foreground tabular-nums"
-				>{m['common.files']({ count: kit.files })} · {formatBytes(kit.bytes)}</span
-			>{/if}
+			{m['standard.download']()}
+		</a>
+		{#if kit}<span class="text-sm text-muted-foreground tabular-nums">
+				{m['common.files']({ count: kit.files })} · {formatBytes(kit.bytes)}
+			</span>{/if}
 	</div>
 </section>
 
@@ -90,15 +92,15 @@
 >
 	<div class="grid gap-4 md:grid-cols-2">
 		<div class="grid content-start gap-2">
-			<span class="ac-badge ac-badge--success justify-self-start"
-				>{m['standard.i18n.good']()}</span
-			>
+			<span class="ac-badge ac-badge--success justify-self-start">
+				{m['standard.i18n.good']()}
+			</span>
 			<AcerolaCode data={{ label: 'messages/pt-br.json', code: I18N_GOOD }} />
 		</div>
 		<div class="grid content-start gap-2">
-			<span class="ac-badge ac-badge--danger justify-self-start"
-				>{m['standard.i18n.bad']()}</span
-			>
+			<span class="ac-badge ac-badge--danger justify-self-start">
+				{m['standard.i18n.bad']()}
+			</span>
 			<AcerolaCode data={{ label: 'messages/pt-br.json', code: I18N_BAD }} />
 		</div>
 	</div>
