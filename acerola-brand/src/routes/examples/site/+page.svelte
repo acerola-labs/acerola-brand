@@ -68,9 +68,9 @@
 	>
 		{#each numbers as item (item.id)}
 			<div class="ac-stat {item.tone}">
-				<span class="ac-label">{item.label}</span><span class="ac-stat__value"
-					>{item.value}</span
-				>
+				<span class="ac-label">{item.label}</span><span class="ac-stat__value">
+					{item.value}
+				</span>
 			</div>
 		{/each}
 	</section>
@@ -85,9 +85,9 @@
 					<div class="grid gap-2 p-5">
 						<div class="flex items-center justify-between gap-2">
 							<h3 class="ac-section-title">Acerola {app.name}</h3>
-							<span class="ac-badge ac-badge--success"
-								><span class="ac-dot"></span>{m['landing.workspace.live']()}</span
-							>
+							<span class="ac-badge ac-badge--success">
+								<span class="ac-dot"></span>{m['landing.workspace.live']()}
+							</span>
 						</div>
 						<p class="m-0 text-sm text-muted-foreground">{app.text}</p>
 					</div>
@@ -117,9 +117,9 @@
 		<div>
 			<h2 class="ac-title">{m['landing.cta.title']()}</h2>
 			<p class="mt-3 max-w-md font-medium">{m['landing.cta.text']()}</p>
-			<a class="ac-btn ac-btn--contrast ac-btn--lg mt-6" href="#apps"
-				>{m['landing.cta.action']()}</a
-			>
+			<a class="ac-btn ac-btn--contrast ac-btn--lg mt-6" href="#apps">
+				{m['landing.cta.action']()}
+			</a>
 		</div>
 		<img src={mascot} alt="" class="hidden w-56 md:block" />
 	</section>

@@ -64,13 +64,13 @@
 
 <svelte:head>
 	<!-- Without JavaScript nothing would take the opening screen away, so it never shows. -->
-	<noscript
-		><style>
+	<noscript>
+		<style>
 			[data-splash] {
 				display: none;
 			}
-		</style></noscript
-	>
+		</style>
+	</noscript>
 </svelte:head>
 
 {#if shown}
