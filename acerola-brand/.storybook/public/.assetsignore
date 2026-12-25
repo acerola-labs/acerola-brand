@@ -1,0 +1,7 @@
+# Files of static/ that SvelteKit copies into the build and the Storybook does not use. They belong
+# to the CDN, and downloads/ goes over the 25 MiB per file of Workers.
+banners
+downloads
+icons
+prints
+tokens.json

@@ -6,7 +6,9 @@ const config: StorybookConfig = {
 	addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
 	framework: '@storybook/sveltekit',
 	// Only what the components use: banners/, prints/, icons/ and downloads/ belong to the CDN.
+	// SvelteKit copies the rest of static/ anyway: public/.assetsignore keeps it out of the deploy.
 	staticDirs: [
+		{ from: './public', to: '/' },
 		{ from: '../static/css', to: '/css' },
 		{ from: '../static/fonts', to: '/fonts' },
 		{ from: '../static/logos', to: '/logos' }
