@@ -1,5 +1,11 @@
 # Versões
 
+## 0.18.0 · 25 dez 2026
+
+- **Storybook com todos os apps:** o `https://storybook.acerola.app` reúne num menu só os componentes do
+  brand, do Reader (desktop e site de docs) e do Sync, gerados da `main` de cada repositório.
+- **Tema claro e escuro:** o botão do Storybook vale para os componentes de todos os apps.
+
 ## 0.17.0 · 25 dez 2026
 
 - **Storybook público:** os componentes do brand book ficam em `https://storybook.acerola.app`, publicados
