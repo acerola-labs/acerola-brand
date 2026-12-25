@@ -109,6 +109,7 @@ npm run dev                        # http://localhost:5173
 | `npm run build` | i18n + kit + site estático em `build/` |
 | `npm run storybook` | Storybook dos componentes em http://localhost:6008 |
 | `npm run build-storybook` | Storybook estático em `storybook-static/` |
+| `npm run build-storybook:apps` | junta em `storybook-static/` o Storybook de cada app ([`apps.json`](acerola-brand/.storybook/apps.json)) |
 | `npm run check` / `npm run lint` | tipos, Prettier e ESLint |
 
 Cada idioma fica no seu prefixo (`/pt-br/…`, `/en/…`), com o seu `sitemap.xml` e o seu `llms.txt`; na
@@ -136,7 +137,8 @@ publica.
   `R2_SECRET_ACCESS_KEY`; variables `R2_BUCKET`, `ASSETS_URL` (`https://cdn.acerola.app`) e
   `SITE_URL`. No bucket, CORS liberado para `GET`, porque os apps carregam fontes e CSS de lá.
 - **Storybook** ([`site-deploy.yml`](.github/workflows/site-deploy.yml)), pela mesma tag: o Worker
-  `acerola-storybook` em `storybook.acerola.app`
+  `acerola-storybook` em `storybook.acerola.app`, com o Storybook do brand e o de cada app, gerado da
+  `main` do repositório dele
   ([`wrangler.storybook.toml`](acerola-brand/wrangler.storybook.toml)). Secrets `CLOUDFLARE_API_TOKEN`
   e `CLOUDFLARE_ACCOUNT_ID`; sem a variable `STORYBOOK_URL` o deploy é pulado.
 - **Testes** ([`site-tests.yml`](.github/workflows/site-tests.yml)): em todo PR e push na
