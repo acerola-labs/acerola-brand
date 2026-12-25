@@ -18,6 +18,7 @@
 		"format": "prettier --write .",
 		"storybook": "npm run generate && storybook dev -p 6008",
 		"build-storybook": "npm run generate && storybook build",
+		"build-storybook:apps": "node scripts/storybook-apps.mjs",
 		"deploy:storybook": "npx --yes wrangler@4.176.0 deploy --config wrangler.storybook.toml"
 	},
 	"devDependencies": {
