@@ -23,7 +23,7 @@ estão nas skills em `.claude/skills/` e no brand book (página **Padrão**).
 
 ```bash
 node scripts/design/check-design.mjs      # design
-cd acerola-brand && npm run lint && npm run check && npm run build
+cd acerola-brand && npm run lint && npm run check && npm run build && npm run build-storybook
 ```
 
 ## Licença

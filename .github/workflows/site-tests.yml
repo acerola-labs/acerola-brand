@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   test:
-    name: Lint, types, design, i18n and build
+    name: Lint, types, design, i18n, build and Storybook
     runs-on: ubuntu-latest
     # The app lives in acerola-brand/; the kit it builds also packs .claude, scripts and template.
     defaults:
@@ -49,3 +49,4 @@ jobs:
       - run: node ../scripts/design/check-design.mjs
       - run: node ../scripts/i18n/check-i18n.mjs
       - run: npm run build
+      - run: npm run build-storybook

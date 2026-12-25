@@ -14,6 +14,7 @@ O ponto de partida de todo projeto Acerola (reader, sync, ticket, mangadex…):
 O próprio repositório segue o padrão que ele entrega.
 
 - **Site**: https://brand.acerola.app (imagem `ghcr.io/acerola-labs/acerola-brand`, no k3s do hetzner)
+- **Storybook**: https://storybook.acerola.app (os componentes Svelte, no Cloudflare Workers)
 - **Arquivos**: https://cdn.acerola.app (R2: `/logos`, `/icons`, `/banners`, `/prints`, `/css`, `/fonts`, `/tokens.json` e `/downloads/*.zip`)
 
 ## Galeria
@@ -74,6 +75,7 @@ Cada página tem os prints nos dois temas. Assets dos READMEs: [`docs/github/`](
 acerola-brand/
 ├── acerola-brand/            o site (SvelteKit 3 + Svelte 5 + TypeScript + Tailwind v4 + GSAP)
 │   ├── .config/docker/       imagem com Caddy (dockerfile, caddyfile, compose.yml)
+│   ├── .storybook/           o Storybook público (as stories ficam ao lado de cada componente)
 │   ├── static/               o que se entrega (a árvore da CDN): css, fonts, logos, icons, banners, prints
 │   ├── messages/             i18n: pt-br.json · en.json (Paraglide)
 │   ├── scripts/kit.mjs       gera os zips, o tokens.json e o manifesto antes do build
@@ -84,7 +86,7 @@ acerola-brand/
 │   ├── design/               check-design.mjs
 │   └── i18n/                 check-i18n.mjs
 ├── .claude/                  settings.json (hooks) · skills/acerola-{design,project,git}
-├── .github/                  site-{tests,release}.yml · templates de issue e PR · CODEOWNERS · dependabot
+├── .github/                  site-{tests,release,deploy}.yml · templates de issue e PR · CODEOWNERS · dependabot
 ├── acerola.config.json       commit.scopes, design (pastas) e i18n (mensagens)
 └── CLAUDE.md · CONTRIBUTING.md · LICENSE · .gitmessage · .editorconfig · lefthook.yml
 ```
@@ -105,6 +107,8 @@ npm run dev                        # http://localhost:5173
 | `npm run i18n` | compila as mensagens (Paraglide) em `src/lib/paraglide/` |
 | `npm run kit` | gera os zips, `static/tokens.json` e o manifesto |
 | `npm run build` | i18n + kit + site estático em `build/` |
+| `npm run storybook` | Storybook dos componentes em http://localhost:6008 |
+| `npm run build-storybook` | Storybook estático em `storybook-static/` |
 | `npm run check` / `npm run lint` | tipos, Prettier e ESLint |
 
 Cada idioma fica no seu prefixo (`/pt-br/…`, `/en/…`), com o seu `sitemap.xml` e o seu `llms.txt`; na
@@ -131,6 +135,10 @@ publica.
   GitHub com as notas do `RELEASE.md`. Secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
   `R2_SECRET_ACCESS_KEY`; variables `R2_BUCKET`, `ASSETS_URL` (`https://cdn.acerola.app`) e
   `SITE_URL`. No bucket, CORS liberado para `GET`, porque os apps carregam fontes e CSS de lá.
+- **Storybook** ([`site-deploy.yml`](.github/workflows/site-deploy.yml)), pela mesma tag: o Worker
+  `acerola-storybook` em `storybook.acerola.app`
+  ([`wrangler.storybook.toml`](acerola-brand/wrangler.storybook.toml)). Secrets `CLOUDFLARE_API_TOKEN`
+  e `CLOUDFLARE_ACCOUNT_ID`; sem a variable `STORYBOOK_URL` o deploy é pulado.
 - **Testes** ([`site-tests.yml`](.github/workflows/site-tests.yml)): em todo PR e push na
   `develop` e na `main`.
 
