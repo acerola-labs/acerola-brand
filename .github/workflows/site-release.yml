@@ -139,6 +139,8 @@ jobs:
       - name: Build and push
         env:
           ARCH: ${{ matrix.arch }}
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
+          PORTFOLIO_URL: ${{ vars.PORTFOLIO_URL }}
           ASSETS_URL: ${{ vars.ASSETS_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
@@ -149,6 +151,8 @@ jobs:
           docker buildx build --pull --push --provenance=false --sbom=false -f acerola-brand/.config/docker/dockerfile \
             --build-arg "ASSETS_URL=$ASSETS_URL" \
             --build-arg "SITE_URL=$SITE_URL" \
+            --build-arg "SUPPORT_EMAIL=$SUPPORT_EMAIL" \
+            --build-arg "PORTFOLIO_URL=$PORTFOLIO_URL" \
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.version=$version" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
