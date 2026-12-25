@@ -3,7 +3,11 @@
 	"site": {
 		"title": "Acerola · design",
 		"description": "Design system and project standard for every Acerola app: colors, typography, components, icon, mascot and the kit to start a project.",
-		"footer": "acerola-sync standard · MPL-2.0 · fonts under SIL OFL 1.1"
+		"footer": {
+			"note": "acerola-sync standard · MPL-2.0 · fonts under SIL OFL 1.1",
+			"support": "Support: {email}",
+			"author": "Made by Vinícius GPL"
+		}
 	},
 	"nav": {
 		"home": "Acerola, home",
