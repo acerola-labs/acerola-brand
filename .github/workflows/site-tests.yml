@@ -50,3 +50,33 @@ jobs:
       - run: node ../scripts/i18n/check-i18n.mjs
       - run: npm run build
       - run: npm run build-storybook
+
+  # The same assembly the deploy does, so a broken app Storybook shows up before the version tag.
+  storybook:
+    name: Storybook with every app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acerola-brand
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: acerola-brand/package-lock.json
+
+      - run: npm ci
+      # The address the artifact is previewed at: npx serve -l 6010 storybook-static
+      - run: npm run build-storybook
+        env:
+          STORYBOOK_URL: http://localhost:6010
+      - run: npm run build-storybook:apps
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: storybook
+          path: acerola-brand/storybook-static
+          include-hidden-files: true
+          retention-days: 3

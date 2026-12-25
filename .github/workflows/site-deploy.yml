@@ -66,9 +66,14 @@ jobs:
 
       - name: Build Storybook
         env:
+          STORYBOOK_URL: ${{ vars.STORYBOOK_URL }}
           SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
           PORTFOLIO_URL: ${{ vars.PORTFOLIO_URL }}
         run: npm run build-storybook
+
+      # Reader and Sync, each built from the main branch of its repository.
+      - name: Add the Storybook of every app
+        run: npm run build-storybook:apps
 
       - name: Deploy to Cloudflare
         env:
