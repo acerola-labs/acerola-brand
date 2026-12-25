@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import svg from '@poppanator/sveltekit-svg';
+import { links } from './links.config.ts';
 import { paraglide } from './paraglide.config.ts';
 
 const LOCALES = paraglide.urlPatterns[0].localized.map(([locale]) => locale);
@@ -19,7 +20,11 @@ const assetsUrl = (process.env.ASSETS_URL ?? '').replace(/\/+$/, '');
 const siteUrl = (process.env.SITE_URL || 'https://brand.acerola.app').replace(/\/+$/, '');
 
 export default defineConfig({
-	define: { __ASSETS_URL__: JSON.stringify(assetsUrl), __SITE_URL__: JSON.stringify(siteUrl) },
+	define: {
+		__ASSETS_URL__: JSON.stringify(assetsUrl),
+		__SITE_URL__: JSON.stringify(siteUrl),
+		...links
+	},
 	plugins: [
 		tailwindcss(),
 		// The logo is drawn part by part (AcerolaSplash), so it is imported from its .svg file with

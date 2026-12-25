@@ -1,6 +1,7 @@
 <script lang="ts">
 	import 'lenis/dist/lenis.css';
 	import './layout.css';
+	import AcerolaFooter from '#lib/components/acerola-footer/acerola-footer.svelte';
 	import AcerolaSplash from '#lib/components/acerola-splash/acerola-splash.svelte';
 	import AcerolaTopbar from '#lib/components/acerola-topbar/acerola-topbar.svelte';
 	import { page } from '$app/state';
@@ -69,19 +70,5 @@
 <main bind:this={main}>{@render children()}</main>
 
 {#if !page.error}
-	<footer class="mt-10 bg-mantle">
-		<div
-			class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:px-6"
-		>
-			<span class="flex items-center gap-2">
-				<img
-					src={fileUrl('/logos/acerola/default/svg/foreground.svg')}
-					alt=""
-					class="size-6"
-				/>
-				<span class="font-black tracking-tight text-foreground">Acerola</span>
-			</span>
-			<span>{m['site.footer']()}</span>
-		</div>
-	</footer>
+	<AcerolaFooter />
 {/if}
