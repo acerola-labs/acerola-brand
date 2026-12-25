@@ -1,0 +1,20 @@
+[
+	{
+		"id": "reader-desktop",
+		"title": "Reader · Desktop",
+		"repository": "acerola-labs/acerola-reader",
+		"directory": "acerola/desktop"
+	},
+	{
+		"id": "reader-docs",
+		"title": "Reader · Docs",
+		"repository": "acerola-labs/acerola-reader",
+		"directory": "docs/web"
+	},
+	{
+		"id": "sync-extension",
+		"title": "Sync · Extension",
+		"repository": "acerola-labs/acerola-sync",
+		"directory": "acerola-sync/extension"
+	}
+]

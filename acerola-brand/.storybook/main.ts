@@ -1,4 +1,11 @@
 import type { StorybookConfig } from '@storybook/sveltekit';
+import apps from './apps.json' with { type: 'json' };
+
+/**
+ * Address this Storybook is served at. The Storybook of each app lives in a folder of it, added by
+ * scripts/storybook-apps.mjs; without the variable (npm run storybook) only the brand book shows.
+ */
+const address = process.env.STORYBOOK_URL?.replace(/\/$/, '');
 
 /** The public Storybook of the design system (https://storybook.acerola.app): built from src/. */
 const config: StorybookConfig = {
@@ -13,6 +20,11 @@ const config: StorybookConfig = {
 		{ from: '../static/fonts', to: '/fonts' },
 		{ from: '../static/logos', to: '/logos' }
 	],
+	refs: address
+		? Object.fromEntries(
+				apps.map(({ id, title }) => [id, { title, url: `${address}/${id}` }])
+			)
+		: {},
 	core: { disableTelemetry: true }
 };
 
