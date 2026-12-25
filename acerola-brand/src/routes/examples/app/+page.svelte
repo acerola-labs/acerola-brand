@@ -83,9 +83,9 @@
 {#snippet bar()}
 	<div class="flex items-center justify-between">
 		<img src={icon} alt="Acerola" class="size-8" />
-		<span class="ac-badge ac-badge--success"
-			><span class="ac-dot"></span>{m['demo.synced']()}</span
-		>
+		<span class="ac-badge ac-badge--success">
+			<span class="ac-dot"></span>{m['demo.synced']()}
+		</span>
 	</div>
 {/snippet}
 
@@ -98,8 +98,10 @@
 			<a
 				class="ac-pill-nav__item"
 				href="#{screen.id}"
-				aria-current={screen.id === active ? 'page' : undefined}>{screen.label()}</a
+				aria-current={screen.id === active ? 'page' : undefined}
 			>
+				{screen.label()}
+			</a>
 		{/each}
 	</nav>
 {/snippet}
@@ -127,15 +129,15 @@
 				</h3>
 			</header>
 			<div class="ac-chip-tabs" role="tablist" aria-label={m['demo.status']()}>
-				<button type="button" class="ac-chip" role="tab" aria-selected="true"
-					>{m['demo.watching']()} <span class="ac-chip__count">5</span></button
-				>
-				<button type="button" class="ac-chip" role="tab" aria-selected="false"
-					>{m['demo.completed']()} <span class="ac-chip__count">12</span></button
-				>
-				<button type="button" class="ac-chip" role="tab" aria-selected="false"
-					>{m['demo.planned']()} <span class="ac-chip__count">3</span></button
-				>
+				<button type="button" class="ac-chip" role="tab" aria-selected="true">
+					{m['demo.watching']()} <span class="ac-chip__count">5</span>
+				</button>
+				<button type="button" class="ac-chip" role="tab" aria-selected="false">
+					{m['demo.completed']()} <span class="ac-chip__count">12</span>
+				</button>
+				<button type="button" class="ac-chip" role="tab" aria-selected="false">
+					{m['demo.planned']()} <span class="ac-chip__count">3</span>
+				</button>
 			</div>
 			<div class="grid grid-cols-2 gap-3">
 				{#each covers as cover (cover.id)}
@@ -166,20 +168,20 @@
 				<span class="ac-title__dim">{m['screens.list.anime']()}</span>
 			</h3>
 			<div class="ac-chip-tabs" role="tablist" aria-label={m['demo.status']()}>
-				<button type="button" class="ac-chip" role="tab" aria-selected="false"
-					>{m['demo.reading']()} <span class="ac-chip__count">2</span></button
-				>
-				<button type="button" class="ac-chip" role="tab" aria-selected="true"
-					>{m['demo.planned']()} <span class="ac-chip__count">0</span></button
-				>
+				<button type="button" class="ac-chip" role="tab" aria-selected="false">
+					{m['demo.reading']()} <span class="ac-chip__count">2</span>
+				</button>
+				<button type="button" class="ac-chip" role="tab" aria-selected="true">
+					{m['demo.planned']()} <span class="ac-chip__count">0</span>
+				</button>
 			</div>
 			<div class="ac-empty">
 				<img class="ac-empty__art" src={mascot} alt="" />
 				<p class="ac-empty__title">{m['screens.empty.title']()}</p>
 				<p class="ac-empty__text">{m['screens.empty.text']()}</p>
-				<button type="button" class="ac-btn ac-btn--primary ac-empty__action"
-					>{m['screens.empty.action']()}</button
-				>
+				<button type="button" class="ac-btn ac-btn--primary ac-empty__action">
+					{m['screens.empty.action']()}
+				</button>
 			</div>
 			{@render nav('list')}
 		</article>
@@ -196,12 +198,12 @@
 				<p class="ac-eyebrow">{m['screens.welcome.app']()}</p>
 				<h3 class="ac-title text-4xl">{m['screens.welcome.title']()}</h3>
 				<p class="m-0 text-sm text-muted-foreground">{m['screens.welcome.text']()}</p>
-				<button type="button" class="ac-btn ac-btn--primary ac-btn--lg ac-btn--block"
-					>{m['screens.welcome.login']()}</button
-				>
-				<button type="button" class="ac-btn ac-btn--lg ac-btn--block"
-					>{m['screens.welcome.later']()}</button
-				>
+				<button type="button" class="ac-btn ac-btn--primary ac-btn--lg ac-btn--block">
+					{m['screens.welcome.login']()}
+				</button>
+				<button type="button" class="ac-btn ac-btn--lg ac-btn--block">
+					{m['screens.welcome.later']()}
+				</button>
 			</div>
 		</article>
 
@@ -218,15 +220,15 @@
 			<div class="grid grid-cols-2 gap-3">
 				{#each stats as stat (stat.id)}
 					<div class="ac-stat {stat.tone}">
-						<span class="ac-label">{stat.label}</span><span class="ac-stat__value"
-							>{stat.value}</span
-						>
+						<span class="ac-label">{stat.label}</span><span class="ac-stat__value">
+							{stat.value}
+						</span>
 					</div>
 				{/each}
 			</div>
-			<button type="button" class="ac-btn ac-btn--contrast ac-btn--block"
-				>{m['demo.sync']()}</button
-			>
+			<button type="button" class="ac-btn ac-btn--contrast ac-btn--block">
+				{m['demo.sync']()}
+			</button>
 			<div class="ac-toast ac-toast--success" role="status">
 				<img class="ac-avatar" src={mascot} alt="" />
 				<div class="min-w-0">
@@ -260,8 +262,9 @@
 				role="tab"
 				aria-selected={sample.id === errorSample.id}
 				onclick={() => (errorSample = sample)}
-				>{sample.online ? sample.status : m['error.eyebrowOffline']()}</button
 			>
+				{sample.online ? sample.status : m['error.eyebrowOffline']()}
+			</button>
 		{/each}
 	</div>
 	<div class="mt-6 grid gap-8">

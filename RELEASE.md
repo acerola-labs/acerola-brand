@@ -1,5 +1,13 @@
 # Versões
 
+## 0.17.0 · 25 dez 2026
+
+- **Storybook público:** os componentes do brand book ficam em `https://storybook.acerola.app`, publicados
+  pela tag de versão. Ele substitui os dois Storybooks do Reader.
+- **Rodapé com contato:** o brand book mostra o e-mail de suporte (`support@acerola.app`) e quem fez.
+- **Links em variáveis:** suporte e portfólio vêm das variáveis do repositório, sem mudar código.
+- **Dependências em dia.**
+
 ## 0.16.0 · 7 dez 2026
 
 - **Imagem no GHCR:** cada versão do brand book sai como `ghcr.io/acerola-labs/acerola-brand:X.Y.Z`

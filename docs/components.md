@@ -3,6 +3,10 @@
 Em Svelte, cada peça mora em `lib/components/acerola-<nome>/`. Fora do Svelte, as classes `.ac-*`
 do `components.css` são o modelo, e funcionam em qualquer HTML.
 
+O Storybook público, em **https://storybook.acerola.app**, mostra cada componente Svelte deste
+repositório com as suas variações, no escuro e no claro. A story mora ao lado do componente
+(`acerola-<nome>.stories.svelte`); para abrir na máquina: `npm run storybook`.
+
 ## As peças do sync
 
 | Peça | Regra |

@@ -4,6 +4,7 @@
 **/node_modules
 acerola-brand/.svelte-kit
 acerola-brand/build
+acerola-brand/storybook-static
 acerola-brand/src/lib/paraglide
 acerola-brand/src/lib/generated
 **/.env
