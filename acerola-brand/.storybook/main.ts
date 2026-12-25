@@ -21,9 +21,7 @@ const config: StorybookConfig = {
 		{ from: '../static/logos', to: '/logos' }
 	],
 	refs: address
-		? Object.fromEntries(
-				apps.map(({ id, title }) => [id, { title, url: `${address}/${id}` }])
-			)
+		? Object.fromEntries(apps.map(({ id, title }) => [id, { title, url: `${address}/${id}` }]))
 		: {},
 	core: { disableTelemetry: true }
 };

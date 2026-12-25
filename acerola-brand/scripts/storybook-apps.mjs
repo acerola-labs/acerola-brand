@@ -20,7 +20,12 @@ if (!existsSync(path.join(output, 'index.json'))) {
 
 const env = { ...process.env, STORYBOOK_DISABLE_TELEMETRY: '1' };
 const run = (command, args, cwd) =>
-	execFileSync(command, args, { cwd, env, stdio: 'inherit', shell: process.platform === 'win32' });
+	execFileSync(command, args, {
+		cwd,
+		env,
+		stdio: 'inherit',
+		shell: process.platform === 'win32'
+	});
 
 const sources = mkdtempSync(path.join(tmpdir(), 'acerola-storybook-'));
 try {
