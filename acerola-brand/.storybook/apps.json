@@ -15,6 +15,7 @@
 		"id": "sync-extension",
 		"title": "Sync · Extension",
 		"repository": "acerola-labs/acerola-sync",
-		"directory": "acerola-sync/extension"
+		"directory": "acerola-sync/extension",
+		"themes": { "dark": "catppuccin-mocha", "light": "light" }
 	}
 ]
