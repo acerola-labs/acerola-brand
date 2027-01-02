@@ -2,7 +2,7 @@
 // app-art.html, em acerola-brand/static/banners/<app>/ (<rede>/<largura>x<altura>.png,
 // share/1200x630.png e preview/<grupo>/1920x1080.png; o Reader tem a prévia do android e do desktop).
 //
-//   node docs/github/source/render-art.mjs [reader|sync|reader-android|reader-desktop]
+//   node docs/github/source/render-art.mjs [acerola|reader|sync|reader-android|reader-desktop]
 //
 // Sem dependência: abre o Chrome sem janela e fala com ele pelo protocolo de depuração (CDP).
 // O Chrome é procurado nos lugares de sempre; CHROME=<caminho> escolhe outro.
@@ -35,6 +35,8 @@ const FORMATS = {
  * (`group`): the Sync's extension, the Reader's android and desktop.
  */
 const TARGETS = {
+	// The organization: only the GitHub cover. The other networks' covers have their own layout.
+	acerola: { dir: 'acerola', formats: ['github'] },
 	reader: { dir: 'reader', formats: Object.keys(FORMATS).filter((format) => format !== 'preview') },
 	sync: { dir: 'sync', formats: Object.keys(FORMATS), group: 'extension' },
 	'reader-android': { dir: 'reader', formats: ['preview'], group: 'android' },
