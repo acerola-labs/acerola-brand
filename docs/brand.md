@@ -76,7 +76,9 @@ mesmos endereços.
 ## Banners
 
 A capa de cada rede (GitHub, X, LinkedIn, Facebook, YouTube e Instagram) no tamanho que ela pede,
-em `banners/acerola/<rede>/<largura>x<altura>.png` e no `acerola-banners.zip`.
+em `banners/acerola/<rede>/<largura>x<altura>.png` e no `acerola-banners.zip`. A do GitHub é a da
+organização: diz o que é o laboratório, sem citar projeto, e sai com
+`node docs/github/source/render-art.mjs acerola`.
 
 Cada app tem também os seus, com os prints do app no lugar da mascote, em
 `banners/<app>/<rede>/`, e a imagem de compartilhamento (`og:image`) em
