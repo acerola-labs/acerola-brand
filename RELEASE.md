@@ -1,5 +1,10 @@
 # Versões
 
+## 0.18.2 · 2 jan 2027
+
+- **Banner da organização:** a capa do GitHub apresenta a Acerola Labs como um laboratório de software, em vez
+  de falar só de quadrinhos e anime.
+
 ## 0.18.1 · 2 jan 2027
 
 - **Skill de design:** a `acerola-design` cita o arquivo de animação com o nome certo (`motion.util.ts`).
