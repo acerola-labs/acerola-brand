@@ -1,5 +1,9 @@
 # Versões
 
+## 0.18.1 · 2 jan 2027
+
+- **Skill de design:** a `acerola-design` cita o arquivo de animação com o nome certo (`motion.util.ts`).
+
 ## 0.18.0 · 25 dez 2026
 
 - **Storybook com todos os apps:** o `https://storybook.acerola.app` reúne num menu só os componentes do
