@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  GitHub banner of the organization: the original brand art (org-base.png) with only the texts that
+  say what the organization is drawn over it. Lettering, mascot, stickers and the white tape are the
+  base's own.
+
+  Rendered by: node docs/github/source/render-art.mjs acerola
+-->
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="https://cdn.acerola.app/css/fonts.css" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=block" />
+		<style>
+			* {
+				margin: 0;
+			}
+			body {
+				position: relative;
+				width: 2560px;
+				height: 1280px;
+				overflow: hidden;
+			}
+			img,
+			canvas {
+				position: absolute;
+				inset: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<img id="base" src="org-base.png" alt="" />
+		<canvas id="text" width="2560" height="1280"></canvas>
+
+		<script>
+			const TAGLINE = 'Projetos de software num lugar só';
+			const LEAD = ['Aplicativos, ferramentas e experimentos de áreas', 'diferentes, sob o mesmo nome.'];
+			const TAPE = ['Aplicativos', 'Ferramentas', 'Bibliotecas', 'Experimentos', 'Automação', 'Infraestrutura'];
+
+			// Colors of the base, so the covered areas do not show.
+			const BACKGROUND = '#11111a';
+			const PINK = '#f5c2e7';
+			const WHITE = '#f1f5f9';
+			const MUTED = '#a6adc8';
+
+			// The pink tape of the base, as lines y = a + b * x. The white tape covers its bottom left.
+			const SLOPE = -0.04383;
+			const pinkTop = (x) => 1114.7 + SLOPE * x;
+			const pinkBottom = (x) => 1222.9 + SLOPE * x;
+			const whiteTop = (x) => 1137.9 + 0.0271 * x;
+			const CROSS = 1198;
+
+			const ctx = document.getElementById('text').getContext('2d');
+			(async () => {
+				await document.getElementById('base').decode();
+				await Promise.all([
+					document.fonts.load('600 66px Outfit', TAGLINE),
+					document.fonts.load('400 41px Outfit', LEAD.join('')),
+					document.fonts.load("64px 'Titan One'", TAPE.join('').toUpperCase())
+				]);
+
+				ctx.fillStyle = BACKGROUND;
+				ctx.fillRect(130, 505, 1200, 235);
+				ctx.fillStyle = WHITE;
+				ctx.font = '600 66px Outfit';
+				ctx.fillText(TAGLINE, 140, 574);
+				ctx.fillStyle = MUTED;
+				ctx.font = '400 41px Outfit';
+				LEAD.forEach((line, i) => ctx.fillText(line, 140, 655 + i * 56));
+
+				// Repaints the visible pink, 2px inside its edges to keep the base's antialiasing.
+				ctx.beginPath();
+				ctx.moveTo(0, pinkTop(0) + 2);
+				ctx.lineTo(2560, pinkTop(2560) + 2);
+				ctx.lineTo(2560, pinkBottom(2560) - 2);
+				ctx.lineTo(CROSS, pinkBottom(CROSS) - 2);
+				ctx.lineTo(0, whiteTop(0) - 1);
+				ctx.closePath();
+				ctx.clip();
+				ctx.fillStyle = PINK;
+				ctx.fillRect(0, 980, 2560, 260);
+				ctx.translate(0, (pinkTop(0) + pinkBottom(0)) / 2);
+				ctx.rotate(Math.atan(SLOPE));
+				ctx.fillStyle = BACKGROUND;
+				ctx.font = "64px 'Titan One'";
+				const baseline = ctx.measureText('A').actualBoundingBoxAscent / 2;
+				let x = -40;
+				for (let i = 0; x < 2600; i++) {
+					const word = TAPE[i % TAPE.length].toUpperCase();
+					ctx.fillText(word, x, baseline);
+					x += ctx.measureText(word).width + 54;
+				}
+				document.body.dataset.ready = 'true';
+			})();
+		</script>
+	</body>
+</html>
