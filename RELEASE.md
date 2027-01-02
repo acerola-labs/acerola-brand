@@ -1,5 +1,10 @@
 # Versões
 
+## 0.18.3 · 2 jan 2027
+
+- **Banner da organização:** a capa do GitHub volta à arte original, com um texto direto sobre o que é a
+  Acerola Labs.
+
 ## 0.18.2 · 2 jan 2027
 
 - **Banner da organização:** a capa do GitHub apresenta a Acerola Labs como um laboratório de software, em vez
