@@ -35,8 +35,8 @@ const FORMATS = {
  * (`group`): the Sync's extension, the Reader's android and desktop.
  */
 const TARGETS = {
-	// The organization: only the GitHub cover. The other networks' covers have their own layout.
-	acerola: { dir: 'acerola', formats: ['github'] },
+	// The organization: only the GitHub cover, from its own page.
+	acerola: { dir: 'acerola', formats: ['github'], page: 'org-art.html' },
 	reader: { dir: 'reader', formats: Object.keys(FORMATS).filter((format) => format !== 'preview') },
 	sync: { dir: 'sync', formats: Object.keys(FORMATS), group: 'extension' },
 	'reader-android': { dir: 'reader', formats: ['preview'], group: 'android' },
@@ -100,7 +100,7 @@ try {
 		for (const format of TARGETS[app].formats) {
 			const [width, height] = FORMATS[format];
 			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
-			const url = new URL(pathToFileURL(join(here, 'app-art.html')).href);
+			const url = new URL(pathToFileURL(join(here, TARGETS[app].page ?? 'app-art.html')).href);
 			url.search = new URLSearchParams({ app, format }).toString();
 			await send('Page.navigate', { url: url.href });
 			// Waits for the layout (data-ready), the images and the fonts, then one more frame.

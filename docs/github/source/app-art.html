@@ -130,10 +130,6 @@
 					0 calc(var(--d) * 2) calc(var(--d) * 6) color-mix(in oklab, black 55%, transparent),
 					0 0 0 calc(var(--d) * 0.25) var(--border);
 			}
-			/* Art with its own outline (the mascot): no card around it. */
-			.shot.plain {
-				box-shadow: none;
-			}
 			.phone {
 				position: absolute;
 				padding: calc(var(--d) * 1.2);
@@ -195,17 +191,6 @@
 		<script>
 			// Text from the hub messages (acerola/messages/pt-br.json → apps.<app>).
 			const APPS = {
-				// The organization itself: says what the lab is, never lists its projects.
-				acerola: {
-					name: 'Labs',
-					tagline: 'Um laboratório de software',
-					lead: 'Ideias de todo tipo viram código aqui: por curiosidade, por necessidade ou só para ver se funciona.',
-					stickers: ['Experimental', 'Open source', 'Feito no Brasil'],
-					tapes: [
-						['Ideias', 'Protótipos', 'Ferramentas', 'Experimentos', 'Gambiarras', 'Descobertas'],
-						['Código aberto', 'Self-host', 'Curiosidade', 'Mão na massa', 'Seus dados', 'Sem roteiro']
-					]
-				},
 				reader: {
 					name: 'Reader',
 					tagline: 'Seus quadrinhos e mangás, do seu jeito',
@@ -265,9 +250,6 @@
 			// The prints and where they sit, in units of the prints area's height (d). They come straight
 			// from each app's repository on GitHub (docs/github/ptbr/prints/), the only copy of them.
 			const SHOTS = {
-				acerola: [
-					{ src: 'https://cdn.acerola.app/logos/mascot/default/svg/foreground.svg', ratio: 4490 / 4715, h: 92, right: 4, top: 4, radius: 0, plain: true }
-				],
 				reader: [
 					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/desktop/library.png', ratio: 1440 / 900, h: 78, right: 24, top: 4, radius: 2.2 },
 					{ src: 'https://raw.githubusercontent.com/acerola-labs/acerola-reader/main/docs/github/ptbr/prints/android/library.png', ratio: 634 / 1378, h: 96, right: 0, top: 2, phone: true }
@@ -357,7 +339,7 @@
 				Object.assign(burst.style, {
 					width: `${size}px`,
 					height: `${size}px`,
-					left: `${offsetX + groupWidth * (shots[0].plain ? 0.48 : 0.55) - size / 2}px`,
+					left: `${offsetX + groupWidth * 0.55 - size / 2}px`,
 					top: `${offsetY + groupHeight / 2 - size / 2}px`,
 					clipPath: `polygon(${points.join(',')})`
 				});
@@ -378,7 +360,7 @@
 						phone.appendChild(img);
 						area.appendChild(phone);
 					} else {
-						img.className = s.plain ? 'shot plain' : 'shot';
+						img.className = 'shot';
 						Object.assign(img.style, {
 							left: `${left}px`,
 							top: `${top}px`,
